@@ -9,7 +9,7 @@
  * Created on 26.02.2010, 13:19:01
  */
 
-package guitest;
+package gaspoverkaMain;
 
 /**
  *

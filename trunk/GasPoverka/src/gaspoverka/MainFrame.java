@@ -31,15 +31,8 @@ public class MainFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        MainTab = new javax.swing.JTabbedPane();
-        AttPanel = new javax.swing.JPanel();
-        AttTab = new javax.swing.JTabbedPane();
-        AttPovPanel = new javax.swing.JPanel();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jTextField5 = new javax.swing.JTextField();
-        AttIzmPanel = new javax.swing.JPanel();
-        AttCalPanel = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        jTabbedPane1 = new javax.swing.JTabbedPane();
         PovPanel = new javax.swing.JPanel();
         PovTab = new javax.swing.JTabbedPane();
         PovIzmPanel = new javax.swing.JPanel();
@@ -57,10 +50,11 @@ public class MainFrame extends javax.swing.JFrame {
         jLabel15 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
+        jTextField6 = new javax.swing.JTextField();
+        jLabel19 = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
-        jButton3 = new javax.swing.JButton();
         PovPovPanel = new javax.swing.JPanel();
         PovPovStart = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
@@ -77,102 +71,33 @@ public class MainFrame extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
         jButton4 = new javax.swing.JButton();
-        ArchPanel = new javax.swing.JPanel();
-        ArchTab = new javax.swing.JTabbedPane();
-        ArchTPPCPanel = new javax.swing.JPanel();
-        ArchTPCUPanel = new javax.swing.JPanel();
-        ArchPPUPanel = new javax.swing.JPanel();
-        ArchPPCPanel = new javax.swing.JPanel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenu2 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jButton5.setText("Старт");
+        PovPanel.setMaximumSize(new java.awt.Dimension(800, 800));
+        PovPanel.setMinimumSize(new java.awt.Dimension(800, 800));
+        PovPanel.setPreferredSize(new java.awt.Dimension(800, 400));
 
-        jButton6.setText("Стоп");
+        PovTab.setBackground(new java.awt.Color(255, 204, 255));
 
-        jTextField5.setText("jTextField5");
-
-        javax.swing.GroupLayout AttPovPanelLayout = new javax.swing.GroupLayout(AttPovPanel);
-        AttPovPanel.setLayout(AttPovPanelLayout);
-        AttPovPanelLayout.setHorizontalGroup(
-            AttPovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(AttPovPanelLayout.createSequentialGroup()
-                .addGap(163, 163, 163)
-                .addComponent(jButton5)
-                .addGap(85, 85, 85)
-                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(86, 86, 86)
-                .addComponent(jButton6)
-                .addContainerGap(305, Short.MAX_VALUE))
-        );
-        AttPovPanelLayout.setVerticalGroup(
-            AttPovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(AttPovPanelLayout.createSequentialGroup()
-                .addGap(24, 24, 24)
-                .addGroup(AttPovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton5)
-                    .addComponent(jButton6)
-                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(359, Short.MAX_VALUE))
-        );
-
-        AttTab.addTab("Поверка", AttPovPanel);
-
-        javax.swing.GroupLayout AttIzmPanelLayout = new javax.swing.GroupLayout(AttIzmPanel);
-        AttIzmPanel.setLayout(AttIzmPanelLayout);
-        AttIzmPanelLayout.setHorizontalGroup(
-            AttIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 818, Short.MAX_VALUE)
-        );
-        AttIzmPanelLayout.setVerticalGroup(
-            AttIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 406, Short.MAX_VALUE)
-        );
-
-        AttTab.addTab("Измерение", AttIzmPanel);
-
-        javax.swing.GroupLayout AttCalPanelLayout = new javax.swing.GroupLayout(AttCalPanel);
-        AttCalPanel.setLayout(AttCalPanelLayout);
-        AttCalPanelLayout.setHorizontalGroup(
-            AttCalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 818, Short.MAX_VALUE)
-        );
-        AttCalPanelLayout.setVerticalGroup(
-            AttCalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 406, Short.MAX_VALUE)
-        );
-
-        AttTab.addTab("Калибровка", AttCalPanel);
-
-        javax.swing.GroupLayout AttPanelLayout = new javax.swing.GroupLayout(AttPanel);
-        AttPanel.setLayout(AttPanelLayout);
-        AttPanelLayout.setHorizontalGroup(
-            AttPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 823, Short.MAX_VALUE)
-            .addGroup(AttPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(AttTab, javax.swing.GroupLayout.DEFAULT_SIZE, 823, Short.MAX_VALUE))
-        );
-        AttPanelLayout.setVerticalGroup(
-            AttPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 434, Short.MAX_VALUE)
-            .addGroup(AttPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(AttTab, javax.swing.GroupLayout.DEFAULT_SIZE, 434, Short.MAX_VALUE))
-        );
-
-        AttTab.getAccessibleContext().setAccessibleName("null");
-
-        MainTab.addTab("Аттестация установки", AttPanel);
+        PovIzmPanel.setBackground(new java.awt.Color(204, 204, 204));
 
         PovPovStart1.setText("Старт");
 
         jButton2.setText("Стоп");
 
-        jTextField3.setText("jTextField1");
+        jTextField3.setText("0");
 
-        jTextField4.setText("jTextField2");
+        jTextField4.setText("0");
+        jTextField4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField4ActionPerformed(evt);
+            }
+        });
 
         jLabel10.setText("Объем");
 
@@ -194,6 +119,10 @@ public class MainFrame extends javax.swing.JFrame {
 
         jLabel17.setText("Периодичность вывода измеряемых параметров");
 
+        jTextField6.setText("jTextField6");
+
+        jLabel19.setText("№ Счетчика");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -203,14 +132,21 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel12)
-                        .addGap(82, 82, 82)
-                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel13)
-                    .addComponent(jLabel14)
-                    .addComponent(jLabel15)
-                    .addComponent(jLabel16)
-                    .addComponent(jLabel17))
-                .addContainerGap(128, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(29, 29, 29)
+                        .addComponent(jLabel19)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTextField6, javax.swing.GroupLayout.DEFAULT_SIZE, 91, Short.MAX_VALUE)
+                        .addGap(45, 45, 45))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel13)
+                            .addComponent(jLabel14)
+                            .addComponent(jLabel15)
+                            .addComponent(jLabel16)
+                            .addComponent(jLabel17))
+                        .addContainerGap(185, Short.MAX_VALUE))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -218,7 +154,9 @@ public class MainFrame extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel12)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel19))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel13)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -232,34 +170,21 @@ public class MainFrame extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        jLabel18.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
         jLabel18.setText("Исходные данные");
 
-        jTable1.setAutoCreateRowSorter(true);
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "расход (канал №1,2,3)", "Абсолютное давление в эталонном счетчике (канал №4)", "Температура в эталонном счетчике (канал №5)", "Контрольный объем (канал №1,2,3)", "Приведенный контрольный объем", "Расход (канал №6)", "Абсолютное давление (канал №7)", "Температура (канал №8)", "Измеренный объем (канал №6)", "Приведенный измеренный объем", "Погрешность"
+                "Title 1", "Title 2", "Title 3", "Title 4"
             }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+        ));
         jScrollPane1.setViewportView(jTable1);
-
-        jButton3.setText("Протокол поверки");
 
         javax.swing.GroupLayout PovIzmPanelLayout = new javax.swing.GroupLayout(PovIzmPanel);
         PovIzmPanel.setLayout(PovIzmPanelLayout);
@@ -268,63 +193,57 @@ public class MainFrame extends javax.swing.JFrame {
             .addGroup(PovIzmPanelLayout.createSequentialGroup()
                 .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PovIzmPanelLayout.createSequentialGroup()
-                        .addGap(332, 332, 332)
-                        .addComponent(jLabel18))
-                    .addGroup(PovIzmPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 798, Short.MAX_VALUE))
-                    .addGroup(PovIzmPanelLayout.createSequentialGroup()
                         .addGap(160, 160, 160)
-                        .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PovIzmPanelLayout.createSequentialGroup()
+                        .addGap(246, 246, 246)
+                        .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(PovIzmPanelLayout.createSequentialGroup()
                                 .addComponent(PovPovStart1, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(74, 74, 74)
-                                .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(PovIzmPanelLayout.createSequentialGroup()
-                                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(32, 32, 32)
-                                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(90, 90, 90)
-                                        .addComponent(jButton2))
-                                    .addGroup(PovIzmPanelLayout.createSequentialGroup()
-                                        .addGap(13, 13, 13)
-                                        .addComponent(jLabel10)
-                                        .addGap(55, 55, 55)
-                                        .addComponent(jLabel11)))))
-                        .addGap(27, 27, 27)
-                        .addComponent(jButton3)))
-                .addContainerGap())
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(PovIzmPanelLayout.createSequentialGroup()
+                                .addGap(102, 102, 102)
+                                .addComponent(jLabel10)
+                                .addGap(26, 26, 26)
+                                .addComponent(jLabel11))))
+                    .addGroup(PovIzmPanelLayout.createSequentialGroup()
+                        .addGap(185, 185, 185)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PovIzmPanelLayout.createSequentialGroup()
+                        .addGap(308, 308, 308)
+                        .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(241, Short.MAX_VALUE))
         );
         PovIzmPanelLayout.setVerticalGroup(
             PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PovIzmPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel18)
+                .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(11, 11, 11)
+                .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10)
+                    .addComponent(jLabel11))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PovIzmPanelLayout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(11, 11, 11)
-                        .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(PovIzmPanelLayout.createSequentialGroup()
-                                .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jLabel10)
-                                    .addComponent(jLabel11))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(PovPovStart1)
-                                .addComponent(jButton2))))
-                    .addComponent(jButton3))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                    .addComponent(PovPovStart1)
+                    .addGroup(PovIzmPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton2)))
+                .addGap(73, 73, 73)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(86, Short.MAX_VALUE))
         );
 
         PovTab.addTab("Измерение", PovIzmPanel);
+
+        PovPovPanel.setBackground(new java.awt.Color(204, 204, 255));
 
         PovPovStart.setText("Старт");
 
@@ -394,31 +313,6 @@ public class MainFrame extends javax.swing.JFrame {
 
         jLabel3.setText("Исходные данные");
 
-        jTable2.setAutoCreateRowSorter(true);
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null, null, null, null, null}
-            },
-            new String [] {
-                "Контрольная точка", "№ Измерения", "расход (канал №1,2,3)", "Абсолютное давление в эталонном счетчике (канал №4)", "Температура в эталонном счетчике (канал №5)", "Контрольный объем (канал №1,2,3)", "Приведенный контрольный объем", "Расход (канал №6)", "Абсолютное давление (канал №7)", "Температура (канал №8)", "Измеренный объем (канал №6)", "Приведенный измеренный объем", "Погрешность", "Погрешность в диапазонах"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false, false, false, false, false, false, true
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane2.setViewportView(jTable2);
-
         jButton4.setText("Протокол поверки");
 
         javax.swing.GroupLayout PovPovPanelLayout = new javax.swing.GroupLayout(PovPovPanel);
@@ -431,18 +325,15 @@ public class MainFrame extends javax.swing.JFrame {
                         .addGap(332, 332, 332)
                         .addComponent(jLabel3))
                     .addGroup(PovPovPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 798, Short.MAX_VALUE))
-                    .addGroup(PovPovPanelLayout.createSequentialGroup()
                         .addGap(160, 160, 160)
                         .addGroup(PovPovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(PovPovPanelLayout.createSequentialGroup()
                                 .addGroup(PovPovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(PovPovPanelLayout.createSequentialGroup()
+                                        .addGap(55, 55, 55)
                                         .addComponent(PovPovStart, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(73, 73, 73)
-                                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PovPovPanelLayout.createSequentialGroup()
                                         .addComponent(jLabel1)
                                         .addGap(12, 12, 12)))
@@ -450,7 +341,7 @@ public class MainFrame extends javax.swing.JFrame {
                                 .addGroup(PovPovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(PovPovPanelLayout.createSequentialGroup()
                                         .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGap(26, 26, 26)
                                         .addComponent(jButton1))
                                     .addGroup(PovPovPanelLayout.createSequentialGroup()
                                         .addGap(10, 10, 10)
@@ -476,8 +367,8 @@ public class MainFrame extends javax.swing.JFrame {
                                 .addComponent(jLabel1)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(PovPovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(PovPovStart)
-                                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(PovPovStart)))
                             .addGroup(PovPovPanelLayout.createSequentialGroup()
                                 .addComponent(jLabel2)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -485,9 +376,7 @@ public class MainFrame extends javax.swing.JFrame {
                                     .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jButton1)))))
                     .addComponent(jButton4))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addContainerGap(289, Short.MAX_VALUE))
         );
 
         PovTab.addTab("Поверка", PovPovPanel);
@@ -496,101 +385,54 @@ public class MainFrame extends javax.swing.JFrame {
         PovPanel.setLayout(PovPanelLayout);
         PovPanelLayout.setHorizontalGroup(
             PovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 823, Short.MAX_VALUE)
-            .addGroup(PovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(PovTab))
+            .addComponent(PovTab, javax.swing.GroupLayout.DEFAULT_SIZE, 878, Short.MAX_VALUE)
         );
         PovPanelLayout.setVerticalGroup(
             PovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 434, Short.MAX_VALUE)
-            .addGroup(PovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(PovTab, javax.swing.GroupLayout.DEFAULT_SIZE, 434, Short.MAX_VALUE))
+            .addComponent(PovTab, javax.swing.GroupLayout.DEFAULT_SIZE, 548, Short.MAX_VALUE)
         );
 
-        MainTab.addTab("Поверка счетчиков", PovPanel);
+        jTabbedPane1.addTab("Поверка счетчиков", PovPanel);
 
-        javax.swing.GroupLayout ArchTPPCPanelLayout = new javax.swing.GroupLayout(ArchTPPCPanel);
-        ArchTPPCPanel.setLayout(ArchTPPCPanelLayout);
-        ArchTPPCPanelLayout.setHorizontalGroup(
-            ArchTPPCPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 818, Short.MAX_VALUE)
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jTabbedPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 883, Short.MAX_VALUE)
         );
-        ArchTPPCPanelLayout.setVerticalGroup(
-            ArchTPPCPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 406, Short.MAX_VALUE)
-        );
-
-        ArchTab.addTab("Тех. параметры поверяемых счетчиков", ArchTPPCPanel);
-
-        javax.swing.GroupLayout ArchTPCUPanelLayout = new javax.swing.GroupLayout(ArchTPCUPanel);
-        ArchTPCUPanel.setLayout(ArchTPCUPanelLayout);
-        ArchTPCUPanelLayout.setHorizontalGroup(
-            ArchTPCUPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 818, Short.MAX_VALUE)
-        );
-        ArchTPCUPanelLayout.setVerticalGroup(
-            ArchTPCUPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 406, Short.MAX_VALUE)
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 576, Short.MAX_VALUE)
         );
 
-        ArchTab.addTab("Тех. параметры СИ ОСИ установки", ArchTPCUPanel);
+        jMenuBar1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jMenuBar1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
-        javax.swing.GroupLayout ArchPPUPanelLayout = new javax.swing.GroupLayout(ArchPPUPanel);
-        ArchPPUPanel.setLayout(ArchPPUPanelLayout);
-        ArchPPUPanelLayout.setHorizontalGroup(
-            ArchPPUPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 818, Short.MAX_VALUE)
-        );
-        ArchPPUPanelLayout.setVerticalGroup(
-            ArchPPUPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 406, Short.MAX_VALUE)
-        );
+        jMenu1.setText("Аттестация");
+        jMenuBar1.add(jMenu1);
 
-        ArchTab.addTab("Протоколы поверки установки", ArchPPUPanel);
+        jMenu2.setText("Архив");
+        jMenuBar1.add(jMenu2);
 
-        javax.swing.GroupLayout ArchPPCPanelLayout = new javax.swing.GroupLayout(ArchPPCPanel);
-        ArchPPCPanel.setLayout(ArchPPCPanelLayout);
-        ArchPPCPanelLayout.setHorizontalGroup(
-            ArchPPCPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 818, Short.MAX_VALUE)
-        );
-        ArchPPCPanelLayout.setVerticalGroup(
-            ArchPPCPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 406, Short.MAX_VALUE)
-        );
-
-        ArchTab.addTab("Протоколы поверки счетчиков", ArchPPCPanel);
-
-        javax.swing.GroupLayout ArchPanelLayout = new javax.swing.GroupLayout(ArchPanel);
-        ArchPanel.setLayout(ArchPanelLayout);
-        ArchPanelLayout.setHorizontalGroup(
-            ArchPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 823, Short.MAX_VALUE)
-            .addGroup(ArchPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(ArchTab, javax.swing.GroupLayout.DEFAULT_SIZE, 823, Short.MAX_VALUE))
-        );
-        ArchPanelLayout.setVerticalGroup(
-            ArchPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 434, Short.MAX_VALUE)
-            .addGroup(ArchPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(ArchTab, javax.swing.GroupLayout.DEFAULT_SIZE, 434, Short.MAX_VALUE))
-        );
-
-        MainTab.addTab("Архив", ArchPanel);
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(MainTab)
+            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(MainTab, javax.swing.GroupLayout.DEFAULT_SIZE, 462, Short.MAX_VALUE)
+            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField4ActionPerformed
 
     /**
     * @param args the command line arguments
@@ -604,18 +446,6 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel ArchPPCPanel;
-    private javax.swing.JPanel ArchPPUPanel;
-    private javax.swing.JPanel ArchPanel;
-    private javax.swing.JPanel ArchTPCUPanel;
-    private javax.swing.JPanel ArchTPPCPanel;
-    private javax.swing.JTabbedPane ArchTab;
-    private javax.swing.JPanel AttCalPanel;
-    private javax.swing.JPanel AttIzmPanel;
-    private javax.swing.JPanel AttPanel;
-    private javax.swing.JPanel AttPovPanel;
-    private javax.swing.JTabbedPane AttTab;
-    private javax.swing.JTabbedPane MainTab;
     private javax.swing.JPanel PovIzmPanel;
     private javax.swing.JPanel PovPanel;
     private javax.swing.JPanel PovPovPanel;
@@ -624,10 +454,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JTabbedPane PovTab;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
     private javax.swing.JComboBox jComboBox1;
     private javax.swing.JComboBox jComboBox2;
     private javax.swing.JLabel jLabel1;
@@ -640,6 +467,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -648,17 +476,20 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
+    private javax.swing.JTextField jTextField6;
     // End of variables declaration//GEN-END:variables
 
 }

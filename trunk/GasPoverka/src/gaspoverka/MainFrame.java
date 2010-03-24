@@ -1,15 +1,21 @@
 package gaspoverka;
 
 import javax.swing.*;
+import javax.swing.UIManager;
 
-public class MainFrame extends javax.swing.JFrame {
+public class MainFrame extends JFrame {
 
-   
     public MainFrame() {
         initComponents();
+        try {
+            UIManager.setLookAndFeel("com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
+            SwingUtilities.updateComponentTreeUI(this);
+        } catch (Exception excep) {
+        }
 
 
     }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -80,12 +86,14 @@ public class MainFrame extends javax.swing.JFrame {
 
     public static void main() {
         java.awt.EventQueue.invokeLater(new Runnable() {
+
             public void run() {
-                new MainFrame().setVisible(true);
+
+                MainFrame mainFrame = new MainFrame();
+                mainFrame.setVisible(true);
             }
         });
     }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenu Arch;
     private javax.swing.JMenuItem ArchCounter;
@@ -97,5 +105,4 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JMenu Reference;
     private javax.swing.JMenuBar menuBar;
     // End of variables declaration//GEN-END:variables
-
 }

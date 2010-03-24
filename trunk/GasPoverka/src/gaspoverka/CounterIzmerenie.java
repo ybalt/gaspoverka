@@ -5,9 +5,9 @@ import javax.swing.*;
 
 
 public class CounterIzmerenie extends JFrame {
-    Reference LGE25 = null;
-    Reference LGE80 = null;
-    Reference etalon = null;
+    //Reference LGE25 = null;
+    //Reference LGE80 = null;
+    //Reference etalon = null;
     Counter counter = null;
     Sensor etalonPressure = null;
     Sensor counterPerssure = null;

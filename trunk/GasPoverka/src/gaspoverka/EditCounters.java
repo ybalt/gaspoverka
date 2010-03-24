@@ -29,14 +29,18 @@ public class EditCounters extends JFrame {
 
                     public void actionPerformed(ActionEvent evt) {
                         try {
-                            createTable();
+                           // Counter counter = new Counter();
+                           // CounterAddView addCounter = new CounterAddView(counter);
+                           // addCounter.setVisible(true);
+
 
                         } catch (Exception ex) {
                             ex.printStackTrace();
                         }
                     }
                 });
-        //container.add(createButton);
+        container.add(createButton);
+        container.add(new CounterAddView());
         setSize(300, 100);
         setVisible(true);
 
@@ -75,7 +79,7 @@ public class EditCounters extends JFrame {
     }
     private void createTable() throws Exception {
         Statement statement = null;
-       
+
         try {
             statement = conn.createStatement();
             statement.execute("CREATE TABLE COUNTERS "

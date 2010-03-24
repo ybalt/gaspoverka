@@ -14,34 +14,19 @@ public class EditCounters extends JFrame {
     Connection conn;
 
     public EditCounters() {
-        JTextArea textArea = null;
-
         try {
             openDB(".//db//arch");
-            textArea = new JTextArea(getList());
+            
         } catch (Exception ex2) {
         }
+        Counter counter = new Counter();
+
         Container container = getContentPane();
-        container.add(new JScrollPane(textArea));
-        JButton createButton = new JButton("create");
-        createButton.addActionListener(
-                new ActionListener() {
-
-                    public void actionPerformed(ActionEvent evt) {
-                        try {
-                           // Counter counter = new Counter();
-                           // CounterAddView addCounter = new CounterAddView(counter);
-                           // addCounter.setVisible(true);
-
-
-                        } catch (Exception ex) {
-                            ex.printStackTrace();
-                        }
-                    }
-                });
-        container.add(createButton);
-        container.add(new CounterAddView());
-        setSize(300, 100);
+        container.setLayout(new FlowLayout());
+        container.add(new CounterAddPanel(counter));
+        
+        pack();
+       
         setVisible(true);
 
     }

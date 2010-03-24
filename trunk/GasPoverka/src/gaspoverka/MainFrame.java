@@ -7,11 +7,11 @@ public class MainFrame extends JFrame {
 
     public MainFrame() {
         initComponents();
-        try {
-            UIManager.setLookAndFeel("com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
-            SwingUtilities.updateComponentTreeUI(this);
+       /* try {
+           UIManager.setLookAndFeel("com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
+          SwingUtilities.updateComponentTreeUI(this);
         } catch (Exception excep) {
-        }
+        }*/
 
 
     }
@@ -80,7 +80,8 @@ public class MainFrame extends JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ArchCounterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ArchCounterActionPerformed
-        EditCounters edit = new EditCounters();
+        CounterEdit edit = new CounterEdit();
+        edit.setVisible(true);
         //edit.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }//GEN-LAST:event_ArchCounterActionPerformed
 

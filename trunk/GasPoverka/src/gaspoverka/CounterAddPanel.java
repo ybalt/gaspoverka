@@ -3,39 +3,17 @@ package gaspoverka;
 import javax.swing.*;
 import javax.swing.table.*;
 
-
 public class CounterAddPanel extends javax.swing.JPanel {
 
     Counter counter;
     DefaultTableModel tableModel;
+
     public CounterAddPanel(Counter counter) {
-        /*
-        tableModel = new DefaultTableModel(
-            new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
-            },
-            new String [] {
-                "Диап.В", "Диап.Н", "Погр."
-            }
-        ) {
-            Class[] types = new Class [] {
-                java.lang.Float.class, java.lang.Float.class, java.lang.Float.class
-            };
-            boolean[] canEdit = new boolean [] {
-                true, false, true
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
-            }
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });*/
+        tableModel = new DefaultTableModel();
+        tableModel.setDataVector(new Object[][]{
+                    {"25", "2.5", "1"},
+                    {"2.5", "1.3", "2"}},
+                new Object[]{"Диап.В", "Диап.Н.", "Погр"});
         initComponents();
     }
 
@@ -508,9 +486,10 @@ public class CounterAddPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void OkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_OkActionPerformed
-       write();
+        write();
 }//GEN-LAST:event_OkActionPerformed
-    private void write() {try {
+    private void write() {
+        try {
             int di = 1;
             int kp = 5;
             counter = new Counter(Type.getText(), kp, di);
@@ -519,26 +498,22 @@ public class CounterAddPanel extends javax.swing.JPanel {
             counter.setPressureLeak(Integer.decode(PL.getText()));
             counter.setImpulseCount(Integer.decode(IC.getText()));
 
-            for (int i=1; i<=di; i++) {
+            for (int i = 1; i <= di; i++) {
                 counter.setMeasureRangeHigh(i, Float.valueOf(DIH.getText()));
                 counter.setMeasureRangeLow(i, Float.valueOf(DIL.getText()));
             }
 
             counter.setError(Integer.decode(Error.getText()));
 
-            for (int i=1; i<=kp; i++) {
+            for (int i = 1; i <= kp; i++) {
                 counter.setKPVal(i, Float.valueOf(KPE1.getText()));
             }
 
             counter.print();
         } catch (Exception e) {
             e.printStackTrace();
-        }}
-    private void addTableRow() {
-
+        }
     }
-
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Cancel;
     private javax.swing.JTextField Channel;
@@ -594,5 +569,4 @@ public class CounterAddPanel extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSpinner jSpinner1;
     // End of variables declaration//GEN-END:variables
-
 }

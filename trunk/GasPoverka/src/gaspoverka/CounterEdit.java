@@ -9,7 +9,7 @@ public class CounterEdit extends javax.swing.JFrame {
         initComponents();
         this.setSize(650, 600);
         CounterAddPanel addPanel = new CounterAddPanel(counter);
-        jPanel1.add(addPanel);
+        counterPanel.add(addPanel);
         pack();
 
     }
@@ -23,12 +23,14 @@ public class CounterEdit extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        counterPanel = new javax.swing.JPanel();
+        tablePanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(600, 600));
         getContentPane().setLayout(new java.awt.FlowLayout());
-        getContentPane().add(jPanel1);
+        getContentPane().add(counterPanel);
+        getContentPane().add(tablePanel);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -45,7 +47,8 @@ public class CounterEdit extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel counterPanel;
+    private javax.swing.JPanel tablePanel;
     // End of variables declaration//GEN-END:variables
 
 }

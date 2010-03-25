@@ -70,7 +70,7 @@ public class EditCounters extends JFrame {
             statement.execute("CREATE TABLE COUNTERS "
                     + "(Type CHAR(30), Channel INTEGER, UDiameter INTEGER, "
                     + "PressureLeak INTEGER, ImpulseCount INTEGER, MeasureRangeLow INTEGER, "
-                    + "MeasureRangeHigh INTEGER, Error INTEGER, KP INTEGER, KPValue INTEGER, KPError INTEGER)");
+                    + "MeasureRangeHigh INTEGER, Error INTEGER");
 
             statement.close();
 

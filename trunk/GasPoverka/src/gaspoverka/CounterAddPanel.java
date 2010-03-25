@@ -15,6 +15,7 @@ public class CounterAddPanel extends javax.swing.JPanel {
                     {"2.5", "1.3", "2"}},
                 new Object[]{"Диап.В", "Диап.Н.", "Погр"});
         initComponents();
+
     }
 
     /** This method is called from within the constructor to

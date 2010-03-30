@@ -1,23 +1,20 @@
 package gaspoverka;
 
-import java.awt.*;
+import gaspoverka.table.CounterTableModel;
+import gaspoverka.data.Counters;
+import javax.swing.table.*;
+
 
 public class CounterEdit extends javax.swing.JFrame {
-    CounterTableModel cTableModel;
-    Counter counter;
+    DefaultTableModel cTableModel;
+    Counters counter;
     public CounterEdit() {
-        String db = ".//db//arch";
-        String query = "SELECT * FROM COUNTERS";
-        String create = "CREATE CACHED TABLE COUNTERS "
-                    + "(Type CHAR(30), Channel INTEGER, UDiameter INTEGER, "
-                    + "PressureLeak INTEGER, ImpulseCount INTEGER, MeasureRangeLow FLOAT, "
-                    + "MeasureRangeHigh FLOAT, Error INTEGER)";
-
-        cTableModel = new CounterTableModel(db, query);
+        counter = new Counters();
+        cTableModel = new DefaultTableModel();
         initComponents();
         this.setSize(650, 600);
-        CounterAddPanel addPanel = new CounterAddPanel(counter);
-        counterPanel.add(addPanel);
+        //CounterAddPanel addPanel = new CounterAddPanel(counter);
+        //counterPanel.add(addPanel);
         pack();
 
     }
@@ -41,13 +38,13 @@ public class CounterEdit extends javax.swing.JFrame {
         getContentPane().setLayout(new java.awt.GridLayout(2, 1));
         getContentPane().add(counterPanel);
 
-        tablePanel.setLayout(null);
+        tablePanel.setPreferredSize(new java.awt.Dimension(23, 23));
+        tablePanel.setLayout(new java.awt.BorderLayout());
 
         jTable1.setModel(cTableModel);
         jScrollPane1.setViewportView(jTable1);
 
-        tablePanel.add(jScrollPane1);
-        jScrollPane1.setBounds(71, 5, 452, 402);
+        tablePanel.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(tablePanel);
 

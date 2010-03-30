@@ -1,4 +1,4 @@
-package gaspoverka;
+package gaspoverka.table;
 
 import javax.swing.table.*;
 import java.sql.*;
@@ -10,6 +10,7 @@ public class CounterTableModel extends AbstractTableModel {
     Statement stat;
     ResultSet resultSet;
     ResultSetMetaData metaData;
+
     int numberOfRows;
 
     public CounterTableModel(String db_name, String query) {
@@ -29,6 +30,7 @@ public class CounterTableModel extends AbstractTableModel {
     public Class getColumnClass(int column) {
         try {
             String className = metaData.getColumnClassName(column + 1);
+            System.out.println(className);
             return Class.forName(className);
         } catch (Exception e) {
             e.printStackTrace();
@@ -87,6 +89,7 @@ public class CounterTableModel extends AbstractTableModel {
         try {
             resultSet = stat.executeQuery(query);
             metaData = resultSet.getMetaData();
+
             resultSet.last();
             numberOfRows = resultSet.getRow();
             fireTableStructureChanged();

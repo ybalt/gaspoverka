@@ -1,19 +1,15 @@
 package gaspoverka;
 
+import gaspoverka.data.*;
 import javax.swing.*;
 import javax.swing.table.*;
 
 public class CounterAddPanel extends javax.swing.JPanel {
 
-    Counter counter;
-    DefaultTableModel tableModel;
+     AbstractTableModel tableModel;
 
-    public CounterAddPanel(Counter counter) {
-        tableModel = new DefaultTableModel();
-        tableModel.setDataVector(new Object[][]{
-                    {"25", "2.5", "1"},
-                    {"2.5", "1.3", "2"}},
-                new Object[]{"Диап.В", "Диап.Н.", "Погр"});
+    public CounterAddPanel() {
+        
         initComponents();
 
     }
@@ -487,34 +483,9 @@ public class CounterAddPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void OkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_OkActionPerformed
-        write();
+        
 }//GEN-LAST:event_OkActionPerformed
-    private void write() {
-        try {
-            int di = 1;
-            int kp = 5;
-            counter = new Counter(Type.getText(), kp, di);
-            counter.setChannel(Integer.decode(Channel.getText()));
-            counter.setUDiameter(Integer.decode(UD.getText()));
-            counter.setPressureLeak(Integer.decode(PL.getText()));
-            counter.setImpulseCount(Integer.decode(IC.getText()));
-
-            for (int i = 1; i <= di; i++) {
-                counter.setMeasureRangeHigh(i, Float.valueOf(DIH.getText()));
-                counter.setMeasureRangeLow(i, Float.valueOf(DIL.getText()));
-            }
-
-            counter.setError(Integer.decode(Error.getText()));
-
-            for (int i = 1; i <= kp; i++) {
-                counter.setKPVal(i, Float.valueOf(KPE1.getText()));
-            }
-
-            counter.print();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Cancel;
     private javax.swing.JTextField Channel;

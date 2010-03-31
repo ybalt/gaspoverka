@@ -1,9 +1,9 @@
 package gaspoverka.data;
 
-import java.sql.*;
-import org.hsqldb.jdbc.jdbcDataSource;
+import java.util.*;
+import gaspoverka.db.*;
 
-public class Counters {
+public class Counters extends Observable {
 
     private String Type;
     private int Channel;
@@ -12,27 +12,37 @@ public class Counters {
     private int ImpulseCount;
     public CountersKP kp;
     public MeasureRange mr;
-    Connection conn;
-
-    private void connect() {
-        String db_name = ".//db//arch";
-        try {
-            jdbcDataSource dataSource = new jdbcDataSource();
-            dataSource.setDatabase("jdbc:hsqldb:" + db_name);
-            conn = dataSource.getConnection("sa", "");
-        } catch (SQLException ex2) {
-            ex2.printStackTrace();
-        }
-    }
+    private CountersDB db;
 
     public Counters() {
-        
-        
-        String type = "RVG (G16)";
+        db = new gaspoverka.db.CountersDB(this);
+        free();
+        load("RVG (G16)");
+        print();
+    }
 
-        connect();
-        this.kp = new CountersKP();
-        this.mr = new MeasureRange();
+    public void save() {
+        db.saveCounter();
+    }
+
+    public void load(String type) {
+        db.loadCounter(type);
+    }
+
+    public void free() {
+        this.setType("");
+        this.setChannel(0);
+        this.setUDiameter(0);
+        this.setPressureLeak(0);
+        this.setImpulseCount(0);
+        this.kp = null;
+        this.mr = null;
+    }
+
+    private void createStub() {
+        String type = "RVG (G16)";
+        this.kp = new CountersKP(5);
+        this.mr = new MeasureRange(2);
 
         setType(type);
         this.kp.setType(type);
@@ -43,75 +53,30 @@ public class Counters {
         setPressureLeak(20);
         setImpulseCount(14025);
 
-        
+        kp.setKP(1, Float.valueOf("1.3"), 2);
+        kp.setKP(2, Float.valueOf("2.5"), 1);
+        kp.setKP(3, Float.valueOf("5"), 1);
+        kp.setKP(4, Float.valueOf("12.5"), 1);
+        kp.setKP(5, Float.valueOf("25"), 1);
 
-
-
-
-        //delete();
-        //create();
+        mr.setMR(1, Float.valueOf("25"), Float.valueOf("2.5"), 1);
+        mr.setMR(2, Float.valueOf("2.5"), Float.valueOf("1.3"), 2);
     }
 
-    private void delete() {
-        String query;
-        query = "DROP TABLE COUNTERS";
-        execQuery(query);
-        query = "DROP TABLE REFERENCE";
-        execQuery(query);
-        query = "DROP TABLE MEASURERANGE";
-        execQuery(query);
-        query = "DROP TABLE COUNTERSKP";
-        execQuery(query);
-        query = "DROP TABLE SENSORS";
-        execQuery(query);
-        query = "DROP TABLE EVALERROR";
-        execQuery(query);
-        
-    }
+    private void print() {
+        System.out.print(this.getType());
+        System.out.print("-");
+        System.out.print(this.getChannel());
+        System.out.print("-");
+        System.out.print(this.getUDiameter());
+        System.out.print("-");
+        System.out.print(this.getPressureLeak());
+        System.out.print("-");
+        System.out.print(this.getImpulseCount());
+        System.out.println();
+        this.kp.print();
+        this.mr.print();
 
-    private void create() {
-        String query;
-        
-        query = "CREATE CACHED TABLE COUNTERS"
-                + "(TYPE CHAR(255),CHANNEL INTEGER,UDIAMETER INTEGER"
-                + ",PRESSURELEAK INTEGER,IMPULSECOUNT INTEGER,"
-                + "ERROR INTEGER)";
-        execQuery(query);
-        query = "CREATE CACHED TABLE REFERENCE"
-                + "(TYPE CHAR(255),CHANNEL INTEGER,UDIAMETER INTEGER"
-                + ",PRESSURELEAK INTEGER,IMPULSECOUNT INTEGER,"
-                + "MINIMPULSECOUNT INTEGER)";
-        execQuery(query);
-        query = "CREATE CACHED TABLE MEASURERANGE"
-                + "(TYPE CHAR(255),NUMBER INTEGER,MEASURERANGELOW FLOAT,"
-                + "MEASURERANGEHIGH FLOAT, ERROR INTEGER)";
-        execQuery(query);
-        query = "CREATE CACHED TABLE COUNTERSKP"
-                + "(TYPE CHAR(255),KP INTEGER,VALUE FLOAT,"
-                + "ERROR INTEGER)";
-        execQuery(query);
-
-        query = "CREATE CACHED TABLE SENSORS"
-                + "(TYPE CHAR(255), CHANNEL INTEGER, MEASURERANGELOW FLOAT,"
-                + "MEASURERANGEHIGH FLOAT, ERROR INTEGER, INFOOUT CHAR(30))";
-        execQuery(query);
-        
-        query = "CREATE CACHED TABLE EVALERROR"
-                + "(TYPE CHAR(255), POINT INTEGER, NUMBER INTEGER,"
-                + "RESULT FLOAT, MEDVAL FLOAT, SYSERROR FLOAT,"
-                + "MEDSQDEV FLOAT, RANDERROR FLOAT, RELATIVERROR FLOAT)";
-        execQuery(query);
-    }
-
-    private void execQuery(String string) {
-        Statement stat;
-        try {
-            stat = conn.createStatement();
-            stat.executeUpdate(string);
-            stat.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     public int getChannel() {
@@ -122,7 +87,6 @@ public class Counters {
         this.Channel = Channel;
     }
 
-    
     public int getImpulseCount() {
         return ImpulseCount;
     }

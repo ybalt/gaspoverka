@@ -1,9 +1,6 @@
 package gaspoverka.data;
 
-import gaspoverka.data.MeasureRange;
-
-
-public class Sensors extends MeasureRange{
+public class Sensors {
     private String InfoOut;
 
     public String getInfoOut() {

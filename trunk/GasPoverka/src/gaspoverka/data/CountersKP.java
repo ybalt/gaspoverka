@@ -11,24 +11,39 @@ package gaspoverka.data;
  */
 public class CountersKP {
     private String Type;
-    private int KP;
-    private float Value;
-    private int Error;
+    private int[] KP;
+    private float[] Value;
+    private int[] Error;
+    private int KPNUM;
 
-    public int getError() {
-        return Error;
+    public int getNum() {
+        return this.KPNUM;
+    }
+    public CountersKP(int i){
+        this.KPNUM = i;
+        this.KP = new int[i];
+        this.Value = new float[i];
+        this.Error = new int[i];
+    }
+    public int getError(int i) {
+        return Error[i-1];
     }
 
-    public void setError(int Error) {
-        this.Error = Error;
+    public void setError(int i, int Error) {
+        this.Error[i-1] = Error;
     }
 
-    public int getKP() {
-        return KP;
+    public int getKP(int i) {
+        return KP[i-1];
+    }
+    public void setKP(int KP, float Value, int Error) {
+        this.setKP(KP);
+        this.setValue(KP, Value);
+        this.setError(KP, Error);
     }
 
     public void setKP(int KP) {
-        this.KP = KP;
+        this.KP[KP-1] = KP;
     }
 
     public String getType() {
@@ -39,13 +54,23 @@ public class CountersKP {
         this.Type = Type;
     }
 
-    public float getValue() {
-        return Value;
+    public float getValue(int i) {
+        return Value[i-1];
     }
 
-    public void setValue(float Value) {
-        this.Value = Value;
+    public void setValue(int i, float Value) {
+        this.Value[i-1] = Value;
     }
-    
+    public void print()
+    {
+        for (int i=1; i<=KPNUM; i++) {
+            System.out.print(getKP(i));
+            System.out.print("-");
+            System.out.print(getValue(i));
+            System.out.print("-");
+            System.out.print(getError(i));
+            System.out.println();
+        }
+    }
 
 }

@@ -23,6 +23,10 @@ public class CountersPov {
     private float RefRValue;
     private float CounterValue;
     private float CounterPressure;
+    private float CounterTemp;
+    private float CounterRValue;
+    private float Error;
+    private float ErrorInRange;
 
     public String getDate() {
         return Date;
@@ -167,8 +171,5 @@ public class CountersPov {
     public void setType(String Type) {
         this.Type = Type;
     }
-    private float CounterTemp;
-    private float CounterRValue;
-    private float Error;
-    private float ErrorInRange;
+    
 }

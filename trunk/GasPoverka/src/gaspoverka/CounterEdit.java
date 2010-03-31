@@ -2,20 +2,23 @@ package gaspoverka;
 
 import gaspoverka.table.CounterTableModel;
 import gaspoverka.data.Counters;
-import javax.swing.table.*;
 
+import javax.swing.*;
+import java.sql.*;
 
 public class CounterEdit extends javax.swing.JFrame {
-    DefaultTableModel cTableModel;
-    Counters counter;
+
+    CounterTableModel cTableModel;
+   
+
     public CounterEdit() {
-        counter = new Counters();
-        cTableModel = new DefaultTableModel();
+        cTableModel = new CounterTableModel();
         initComponents();
         this.setSize(650, 600);
         //CounterAddPanel addPanel = new CounterAddPanel(counter);
         //counterPanel.add(addPanel);
         pack();
+        
 
     }
 
@@ -52,21 +55,20 @@ public class CounterEdit extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     /**
-    * @param args the command line arguments
-    */
+     * @param args the command line arguments
+     */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
+
             public void run() {
                 new CounterEdit().setVisible(true);
             }
         });
     }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel counterPanel;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JPanel tablePanel;
     // End of variables declaration//GEN-END:variables
-
 }

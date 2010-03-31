@@ -11,41 +11,59 @@ package gaspoverka.data;
  */
 public class MeasureRange {
     private String Type;
-    private int Number;
-    private float MRL;
+    private int[] Number;
+    private float[] MRL;
+    private float[] MRH;
+    private int[] Error;
+    private int MRNUM;
 
-    public int getError() {
-        return Error;
+
+    public MeasureRange(int i)
+    {
+        this.MRNUM = i;
+        this.Number = new int[i];
+        this.MRL = new float[i];
+        this.MRH = new float[i];
+        this.Error = new int[i];
     }
 
-    public void setError(int Error) {
-        this.Error = Error;
+    public void setMR(int Number, float MRL, float MRH, int Error) {
+        this.setNumber(Number ,Number);
+        this.setMRL(Number, MRL);
+        this.setMRH(Number, MRH);
+        this.setError(Number, Error);
+    }
+    public int getNum() {return this.MRNUM;}
+    public int getError(int i) {
+        return Error[i-1];
     }
 
-    public float getMRH() {
-        return MRH;
+    public void setError(int i, int Error) {
+        this.Error[i-1] = Error;
     }
 
-    public void setMRH(float MRH) {
-        this.MRH = MRH;
+    public float getMRH(int i) {
+        return MRH[i-1];
     }
 
-    public MeasureRange(){  }
-
-    public float getMRL() {
-        return MRL;
+    public void setMRH(int i, float MRH) {
+        this.MRH[i-1] = MRH;
     }
 
-    public void setMRL(float MRL) {
-        this.MRL = MRL;
+    public float getMRL(int i) {
+        return MRL[i-1];
     }
 
-    public int getNumber() {
-        return Number;
+    public void setMRL(int i, float MRL) {
+        this.MRL[i-1] = MRL;
     }
 
-    public void setNumber(int Number) {
-        this.Number = Number;
+    public int getNumber(int i) {
+        return Number[i-1];
+    }
+
+    public void setNumber(int i, int Number) {
+        this.Number[i-1] = Number;
     }
 
     public String getType() {
@@ -55,6 +73,19 @@ public class MeasureRange {
     public void setType(String Type) {
         this.Type = Type;
     }
-    private float MRH;
-    private int Error;
+
+    public void print()
+    {
+        for (int i=1; i<=MRNUM; i++) {
+            System.out.print(getNumber(i));
+            System.out.print(" ");
+            System.out.print(getMRL(i));
+            System.out.print("-");
+            System.out.print(getMRH(i));
+            System.out.print(" ");
+            System.out.print(getError(i));
+            System.out.println();
+        }
+    }
+    
 }

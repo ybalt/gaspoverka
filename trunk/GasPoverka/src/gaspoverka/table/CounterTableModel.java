@@ -1,102 +1,80 @@
 package gaspoverka.table;
 
+import gaspoverka.data.*;
+import gaspoverka.db.*;
+
 import javax.swing.table.*;
+import java.util.*;
 import java.sql.*;
-import org.hsqldb.jdbc.jdbcDataSource;
 
 public class CounterTableModel extends AbstractTableModel {
 
-    Connection conn;
-    Statement stat;
-    ResultSet resultSet;
-    ResultSetMetaData metaData;
+    private CountersDB db;
+    private ResultSet res;
+    public static final int Type_INDEX = 0;
+    public static final int Channel_INDEX = 1;
+    public static final int UDiameter_INDEX = 2;
+    public static final int PressureLeak_INDEX = 3;
+    public static final int ImpulseCount_INDEX = 4;
+    protected String[] columnNames = {"Тип", "Канал", "Усл.диаметр", "Потеря давл.", "Коэф. передачи"};
+    protected Vector dataVector;
 
-    int numberOfRows;
+    public CounterTableModel() {
+        this.db = new CountersDB();
+        this.res = db.getTable();
+        this.dataVector = new Vector();
+    }
 
-    public CounterTableModel(String db_name, String query) {
-        try {
-            jdbcDataSource dataSource = new jdbcDataSource();
-            dataSource.setDatabase("jdbc:hsqldb:" + db_name);
-            conn = dataSource.getConnection("sa", "");
-            stat = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-        } catch (SQLException ex2) {
-            ex2.printStackTrace();
+    @Override
+    public String getColumnName(int column) {
+        return columnNames[column];
+    }
+    private void set(){
+       try {
+        res.beforeFirst();
+        while (res.next()) {
+        String[] record = new String[getColumnCount()];
+        for (int i = 0; i < getColumnCount(); i++) {
+          record[i] = res.getString(i + 1);
         }
-        setQuery(query);
+        dataVector.addElement(record);
+      }
+      fireTableChanged(null); // notify everyone that we have a new table.
+    }catch (Exception e) {e.printStackTrace();}
 
     }
 
     @Override
     public Class getColumnClass(int column) {
-        try {
-            String className = metaData.getColumnClassName(column + 1);
-            System.out.println(className);
-            return Class.forName(className);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return Object.class;
-    }
+        switch (column) {
+            case Type_INDEX:
+                return String.class;
+            case Channel_INDEX:
+            case UDiameter_INDEX:
+            case PressureLeak_INDEX:
+            case ImpulseCount_INDEX:
+                return Integer.class;
+            default:
+                return Object.class;
 
-    public int getColumnCount() {
-        try {
-            return metaData.getColumnCount();
-        } catch (Exception e) {
-            e.printStackTrace();
         }
-        return 0;
-
 
     }
 
-    @Override
-    public String getColumnName(int column) {
-        try {
-            return metaData.getColumnName(column + 1);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return "";
+    public Object getValueAt(int row, int col) {
+        return ((String[]) dataVector.elementAt(row))[col];
     }
 
     public int getRowCount() {
-        return numberOfRows;
+        return dataVector.size();
     }
 
-    public Object getValueAt(int row, int column) {
-        try {
-            resultSet.absolute(row + 1);
-            return resultSet.getObject(column + 1);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return "";
+    public int getColumnCount() {
+        return columnNames.length;
     }
 
     @Override
-    protected void finalize() {
-        try {
-            stat.close();
-            conn.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-    }
-
-    public void setQuery(String query) {
-        try {
-            resultSet = stat.executeQuery(query);
-            metaData = resultSet.getMetaData();
-
-            resultSet.last();
-            numberOfRows = resultSet.getRow();
-            fireTableStructureChanged();
-
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public boolean isCellEditable(int row, int col) {
+        return true;
     }
 }

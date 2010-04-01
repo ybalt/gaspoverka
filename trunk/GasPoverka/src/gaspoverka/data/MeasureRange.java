@@ -5,10 +5,8 @@
 
 package gaspoverka.data;
 
-/**
- *
- * @author bes
- */
+import java.util.*;
+
 public class MeasureRange {
     private String Type;
     private int[] Number;
@@ -27,6 +25,13 @@ public class MeasureRange {
         this.Error = new int[i];
     }
 
+    public Vector getTable(int i) {
+        Vector vector = new Vector();
+        vector.add(this.getMRH(i));
+        vector.add(this.getMRL(i));
+        vector.add(this.getError(i));
+        return vector;
+    }
     public void setMR(int Number, float MRL, float MRH, int Error) {
         this.setNumber(Number ,Number);
         this.setMRL(Number, MRL);
@@ -73,6 +78,8 @@ public class MeasureRange {
     public void setType(String Type) {
         this.Type = Type;
     }
+
+    
 
     public void print()
     {

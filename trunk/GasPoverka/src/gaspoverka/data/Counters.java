@@ -16,9 +16,9 @@ public class Counters extends Observable {
 
     public Counters() {
         db = new gaspoverka.db.CountersDB(this);
-        free();
-        load("RVG (G16)");
-        print();
+        notifyObservers();
+        //createStub();
+        //save();
     }
 
     public void save() {
@@ -27,6 +27,7 @@ public class Counters extends Observable {
 
     public void load(String type) {
         db.loadCounter(type);
+        notifyObservers();
     }
 
     public void free() {
@@ -37,12 +38,13 @@ public class Counters extends Observable {
         this.setImpulseCount(0);
         this.kp = null;
         this.mr = null;
+        notifyObservers();
     }
 
     private void createStub() {
-        String type = "RVG (G16)";
+        String type = "RVG (G25)";
         this.kp = new CountersKP(5);
-        this.mr = new MeasureRange(2);
+        this.mr = new MeasureRange(3);
 
         setType(type);
         this.kp.setType(type);
@@ -50,17 +52,18 @@ public class Counters extends Observable {
 
         setChannel(2);
         setUDiameter(50);
-        setPressureLeak(20);
+        setPressureLeak(50);
         setImpulseCount(14025);
 
-        kp.setKP(1, Float.valueOf("1.3"), 2);
-        kp.setKP(2, Float.valueOf("2.5"), 1);
-        kp.setKP(3, Float.valueOf("5"), 1);
-        kp.setKP(4, Float.valueOf("12.5"), 1);
-        kp.setKP(5, Float.valueOf("25"), 1);
+        kp.setKP(1, Float.valueOf("2"), 2);
+        kp.setKP(2, Float.valueOf("4"), 1);
+        kp.setKP(3, Float.valueOf("8"), 1);
+        kp.setKP(4, Float.valueOf("20"), 1);
+        kp.setKP(5, Float.valueOf("40"), 1);
 
-        mr.setMR(1, Float.valueOf("25"), Float.valueOf("2.5"), 1);
-        mr.setMR(2, Float.valueOf("2.5"), Float.valueOf("1.3"), 2);
+        mr.setMR(1, Float.valueOf("40"), Float.valueOf("4"), 1);
+        mr.setMR(2, Float.valueOf("4"), Float.valueOf("2"), 2);
+        mr.setMR(3, Float.valueOf("4"), Float.valueOf("0.8"), 2);
     }
 
     private void print() {
@@ -85,6 +88,7 @@ public class Counters extends Observable {
 
     public void setChannel(int Channel) {
         this.Channel = Channel;
+        notifyObservers();
     }
 
     public int getImpulseCount() {
@@ -93,6 +97,7 @@ public class Counters extends Observable {
 
     public void setImpulseCount(int ImpulseCount) {
         this.ImpulseCount = ImpulseCount;
+        notifyObservers();
     }
 
     public int getPressureLeak() {
@@ -101,6 +106,7 @@ public class Counters extends Observable {
 
     public void setPressureLeak(int PressureLeak) {
         this.PressureLeak = PressureLeak;
+        notifyObservers();
     }
 
     public String getType() {
@@ -109,6 +115,7 @@ public class Counters extends Observable {
 
     public void setType(String Type) {
         this.Type = Type;
+        notifyObservers();
     }
 
     public int getUDiameter() {
@@ -117,5 +124,6 @@ public class Counters extends Observable {
 
     public void setUDiameter(int UDiameter) {
         this.UDiameter = UDiameter;
+        notifyObservers();
     }
 }

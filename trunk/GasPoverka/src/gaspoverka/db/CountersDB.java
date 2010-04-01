@@ -3,6 +3,7 @@ package gaspoverka.db;
 import gaspoverka.data.*;
 import org.hsqldb.jdbc.jdbcDataSource;
 import java.sql.*;
+import java.util.*;
 
 public class CountersDB {
 
@@ -14,22 +15,35 @@ public class CountersDB {
     }
     public CountersDB() {
     }
-    public ResultSet getTable(){
+    public Vector getTable(){
         connect();
         Statement stat;
         ResultSet res = null;
+        Vector vector = new Vector();
         try {
-            stat = conn.createStatement();
+            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
             String query = "SELECT "
                     + "TYPE, CHANNEL, UDIAMETER, PRESSURELEAK, IMPULSECOUNT "
                     + "FROM COUNTERS";
             res = stat.executeQuery(query);
             fin();
+            res.beforeFirst();
+            while (res.next()) {
+                Vector row = new Vector();
+                row.add(res.getString(1));
+                row.add(res.getInt(2));
+                row.add(res.getInt(3));
+                row.add(res.getInt(4));
+                row.add(res.getInt(5));
+                vector.add(row);
+        }
 
         }catch (Exception e) {
             e.printStackTrace();
         }
-        return res;
+
+        return vector;
 
     }
     private void connect() {

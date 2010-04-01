@@ -7,11 +7,12 @@ public class MainFrame extends JFrame {
 
     public MainFrame() {
         initComponents();
-       /* try {
-           UIManager.setLookAndFeel("com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
-          SwingUtilities.updateComponentTreeUI(this);
-        } catch (Exception excep) {
-        }*/
+        try {
+        UIManager.setLookAndFeel("com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
+        SwingUtilities.updateComponentTreeUI(this);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
 
     }
@@ -82,14 +83,13 @@ public class MainFrame extends JFrame {
     private void ArchCounterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ArchCounterActionPerformed
         CounterEdit edit = new CounterEdit();
         edit.setVisible(true);
-        //edit.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        edit.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
     }//GEN-LAST:event_ArchCounterActionPerformed
 
     public static void main() {
         java.awt.EventQueue.invokeLater(new Runnable() {
 
             public void run() {
-
                 MainFrame mainFrame = new MainFrame();
                 mainFrame.setVisible(true);
             }

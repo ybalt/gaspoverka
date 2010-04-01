@@ -5,12 +5,10 @@ import gaspoverka.db.*;
 
 import javax.swing.table.*;
 import java.util.*;
-import java.sql.*;
 
 public class CounterTableModel extends AbstractTableModel {
 
     private CountersDB db;
-    private ResultSet res;
     public static final int Type_INDEX = 0;
     public static final int Channel_INDEX = 1;
     public static final int UDiameter_INDEX = 2;
@@ -21,27 +19,17 @@ public class CounterTableModel extends AbstractTableModel {
 
     public CounterTableModel() {
         this.db = new CountersDB();
-        this.res = db.getTable();
-        this.dataVector = new Vector();
+        set();
     }
 
     @Override
     public String getColumnName(int column) {
         return columnNames[column];
     }
-    private void set(){
-       try {
-        res.beforeFirst();
-        while (res.next()) {
-        String[] record = new String[getColumnCount()];
-        for (int i = 0; i < getColumnCount(); i++) {
-          record[i] = res.getString(i + 1);
-        }
-        dataVector.addElement(record);
-      }
-      fireTableChanged(null); // notify everyone that we have a new table.
-    }catch (Exception e) {e.printStackTrace();}
 
+    private void set() {
+        this.dataVector = db.getTable();
+        fireTableChanged(null); // notify everyone that we have a new table.
     }
 
     @Override
@@ -56,13 +44,13 @@ public class CounterTableModel extends AbstractTableModel {
                 return Integer.class;
             default:
                 return Object.class;
-
         }
 
     }
 
     public Object getValueAt(int row, int col) {
-        return ((String[]) dataVector.elementAt(row))[col];
+        return ((Vector) dataVector.get(row)).get(col);
+
     }
 
     public int getRowCount() {
@@ -75,6 +63,6 @@ public class CounterTableModel extends AbstractTableModel {
 
     @Override
     public boolean isCellEditable(int row, int col) {
-        return true;
+        return false;
     }
 }

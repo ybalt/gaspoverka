@@ -3,22 +3,29 @@ package gaspoverka;
 import gaspoverka.table.CounterTableModel;
 import gaspoverka.data.Counters;
 
-import javax.swing.*;
-import java.sql.*;
 
 public class CounterEdit extends javax.swing.JFrame {
 
     CounterTableModel cTableModel;
-   
+    Counters counter;
+    CounterAddPanel addPanel;
 
     public CounterEdit() {
         cTableModel = new CounterTableModel();
+
         initComponents();
-        this.setSize(650, 600);
-        //CounterAddPanel addPanel = new CounterAddPanel(counter);
-        //counterPanel.add(addPanel);
+        addPanel = new CounterAddPanel();
+        counterPanel.add(addPanel);
+        this.setSize(650, 500);
+        cTable.setSelectionMode(NORMAL);
+        try {
+            cTable.setRowSelectionInterval(0, 0);
+            String type = (String) cTableModel.getValueAt(cTable.getSelectedRow(), 0);
+            setPanelData(type);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         pack();
-        
 
     }
 
@@ -34,29 +41,66 @@ public class CounterEdit extends javax.swing.JFrame {
         counterPanel = new javax.swing.JPanel();
         tablePanel = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        cTable = new javax.swing.JTable();
+        addButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(600, 600));
         getContentPane().setLayout(new java.awt.GridLayout(2, 1));
         getContentPane().add(counterPanel);
 
+        tablePanel.setMinimumSize(new java.awt.Dimension(10, 10));
         tablePanel.setPreferredSize(new java.awt.Dimension(23, 23));
         tablePanel.setLayout(new java.awt.BorderLayout());
 
-        jTable1.setModel(cTableModel);
-        jScrollPane1.setViewportView(jTable1);
+        cTable.setModel(cTableModel);
+        cTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                cTableMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(cTable);
 
         tablePanel.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        addButton.setText("Добавить новый счетчик");
+        addButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                addButtonActionPerformed(evt);
+            }
+        });
+        tablePanel.add(addButton, java.awt.BorderLayout.PAGE_START);
 
         getContentPane().add(tablePanel);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
+    private void cTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_cTableMouseClicked
+        try {
+            String type = (String) cTableModel.getValueAt(cTable.getSelectedRow(), 0);
+            setPanelData(type);
+            System.out.println(type);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_cTableMouseClicked
+
+    private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
+        addPanel.setEnabled(true);
+
+    }//GEN-LAST:event_addButtonActionPerformed
+    private void setPanelData(String type) {
+        try {
+            counter = new Counters();
+            counter.load(type);
+            addPanel.update(counter);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
 
@@ -66,9 +110,10 @@ public class CounterEdit extends javax.swing.JFrame {
         });
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton addButton;
+    private javax.swing.JTable cTable;
     private javax.swing.JPanel counterPanel;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JPanel tablePanel;
     // End of variables declaration//GEN-END:variables
 }

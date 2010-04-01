@@ -1,19 +1,93 @@
 package gaspoverka;
 
 import gaspoverka.data.*;
-import javax.swing.*;
+import gaspoverka.table.*;
+
 import javax.swing.table.*;
 
-public class CounterAddPanel extends javax.swing.JPanel {
 
-     AbstractTableModel tableModel;
+public class CounterAddPanel extends javax.swing.JPanel
+{
+
+     DefaultTableModel addTableModel;
 
     public CounterAddPanel() {
-        
+        addTableModel = new DefaultTableModel();
         initComponents();
 
     }
+    public void update(Counters counter) {
+        try  {
+            setEnabled(false);
+            Type.setText(counter.getType());
+            Channel.setText(String.valueOf(counter.getChannel()));
+            UD.setText(String.valueOf(counter.getUDiameter()));
+            PL.setText(String.valueOf(counter.getPressureLeak()));
+            IC.setText(String.valueOf(counter.getImpulseCount()));
 
+            KPV1.setText(String.valueOf(counter.kp.getValue(1)));
+            KPV2.setText(String.valueOf(counter.kp.getValue(2)));
+            KPV3.setText(String.valueOf(counter.kp.getValue(3)));
+            KPV4.setText(String.valueOf(counter.kp.getValue(4)));
+            KPV5.setText(String.valueOf(counter.kp.getValue(5)));
+
+            KPE1.setText(String.valueOf(counter.kp.getError(1)));
+            KPE2.setText(String.valueOf(counter.kp.getError(2)));
+            KPE3.setText(String.valueOf(counter.kp.getError(3)));
+            KPE4.setText(String.valueOf(counter.kp.getError(4)));
+            KPE5.setText(String.valueOf(counter.kp.getError(5)));
+            //addTableModel.set(counter);
+            MRSpinner.setValue(addTable.getRowCount());
+        } catch (Exception  e) {
+            e.printStackTrace();
+        }
+    }
+    public void setEnabled(Boolean value) {
+        Type.setEnabled(value);
+        Channel.setEnabled(value);
+        UD.setEnabled(value);
+        PL.setEnabled(value);
+        IC.setEnabled(value);
+
+        KPE1.setEnabled(value);
+        KPE2.setEnabled(value);
+        KPE3.setEnabled(value);
+        KPE4.setEnabled(value);
+        KPE5.setEnabled(value);
+
+        KPV1.setEnabled(value);
+        KPV2.setEnabled(value);
+        KPV3.setEnabled(value);
+        KPV4.setEnabled(value);
+        KPV5.setEnabled(value);
+        MRSpinner.setEnabled(value);
+        okButton.setEnabled(value);
+        cancelButton.setEnabled(value);
+        //addTableModel.setEdit(value);
+    }
+    public void setClear() {
+        String text = new String("");
+        Type.setText(text);
+        Channel.setText(text);
+        UD.setText(text);
+        PL.setText(text);
+        IC.setText(text);
+
+        KPE1.setText(text);
+        KPE2.setText(text);
+        KPE3.setText(text);
+        KPE4.setText(text);
+        KPE5.setText(text);
+
+        KPV1.setText(text);
+        KPV2.setText(text);
+        KPV3.setText(text);
+        KPV4.setText(text);
+        KPV5.setText(text);
+        MRSpinner.setValue(1);
+        //addTableModel.setRows(1);
+
+    }
     /** This method is called from within the constructor to
      * initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is
@@ -52,23 +126,16 @@ public class CounterAddPanel extends javax.swing.JPanel {
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
-        jLabel24 = new javax.swing.JLabel();
-        jLabel25 = new javax.swing.JLabel();
         Type = new javax.swing.JTextField();
         Channel = new javax.swing.JTextField();
         UD = new javax.swing.JTextField();
         PL = new javax.swing.JTextField();
         IC = new javax.swing.JTextField();
-        DIL = new javax.swing.JTextField();
-        DIH = new javax.swing.JTextField();
-        Error = new javax.swing.JTextField();
         jLabel28 = new javax.swing.JLabel();
-        jLabel30 = new javax.swing.JLabel();
         jLabel31 = new javax.swing.JLabel();
         jLabel32 = new javax.swing.JLabel();
-        jLabel33 = new javax.swing.JLabel();
-        Ok = new javax.swing.JButton();
-        Cancel = new javax.swing.JButton();
+        okButton = new javax.swing.JButton();
+        cancelButton = new javax.swing.JButton();
         KPV1 = new javax.swing.JTextField();
         KPV2 = new javax.swing.JTextField();
         KPV3 = new javax.swing.JTextField();
@@ -76,7 +143,7 @@ public class CounterAddPanel extends javax.swing.JPanel {
         KPV5 = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         addTable = new javax.swing.JTable();
-        jSpinner1 = new javax.swing.JSpinner();
+        MRSpinner = new javax.swing.JSpinner();
 
         setLayout(new java.awt.GridBagLayout());
 
@@ -249,6 +316,8 @@ public class CounterAddPanel extends javax.swing.JPanel {
         jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel19.setText("Тип СИ");
         gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridy = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTH;
         add(jLabel19, gridBagConstraints);
 
@@ -256,49 +325,37 @@ public class CounterAddPanel extends javax.swing.JPanel {
         jLabel20.setText("Изм. канал");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridy = 2;
         add(jLabel20, gridBagConstraints);
 
         jLabel21.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel21.setText("Усл. диам.");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridy = 3;
         add(jLabel21, gridBagConstraints);
 
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel22.setText("Потеря давл.");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridy = 4;
         add(jLabel22, gridBagConstraints);
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("Коэф. пер.");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 4;
-        add(jLabel23, gridBagConstraints);
-
-        jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel24.setText("Диап. измер (верх-ниж)");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
         gridBagConstraints.gridy = 5;
-        add(jLabel24, gridBagConstraints);
-
-        jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel25.setText("Погрешность");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 6;
-        add(jLabel25, gridBagConstraints);
+        add(jLabel23, gridBagConstraints);
 
         Type.setColumns(5);
         Type.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         Type.setText("RVG (G16)");
         Type.setMinimumSize(new java.awt.Dimension(46, 20));
         gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 6;
+        gridBagConstraints.gridy = 1;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(1, 1, 1, 1);
@@ -310,7 +367,7 @@ public class CounterAddPanel extends javax.swing.JPanel {
         Channel.setMinimumSize(new java.awt.Dimension(46, 20));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
-        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridy = 2;
         gridBagConstraints.insets = new java.awt.Insets(1, 1, 1, 1);
         add(Channel, gridBagConstraints);
 
@@ -320,7 +377,7 @@ public class CounterAddPanel extends javax.swing.JPanel {
         UD.setMinimumSize(new java.awt.Dimension(46, 20));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridy = 3;
         gridBagConstraints.insets = new java.awt.Insets(1, 1, 1, 1);
         add(UD, gridBagConstraints);
 
@@ -330,7 +387,7 @@ public class CounterAddPanel extends javax.swing.JPanel {
         PL.setMinimumSize(new java.awt.Dimension(46, 20));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
-        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridy = 4;
         gridBagConstraints.insets = new java.awt.Insets(1, 1, 1, 1);
         add(PL, gridBagConstraints);
 
@@ -340,88 +397,46 @@ public class CounterAddPanel extends javax.swing.JPanel {
         IC.setMinimumSize(new java.awt.Dimension(46, 20));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
-        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridy = 5;
         gridBagConstraints.insets = new java.awt.Insets(1, 1, 1, 1);
         add(IC, gridBagConstraints);
 
-        DIL.setColumns(5);
-        DIL.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        DIL.setText("25");
-        DIL.setMinimumSize(new java.awt.Dimension(46, 20));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 6;
-        gridBagConstraints.gridy = 5;
-        add(DIL, gridBagConstraints);
-
-        DIH.setColumns(5);
-        DIH.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        DIH.setText("2.5");
-        DIH.setMinimumSize(new java.awt.Dimension(46, 20));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 7;
-        gridBagConstraints.gridy = 5;
-        gridBagConstraints.insets = new java.awt.Insets(1, 1, 1, 1);
-        add(DIH, gridBagConstraints);
-
-        Error.setColumns(5);
-        Error.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        Error.setText("1");
-        Error.setMinimumSize(new java.awt.Dimension(46, 20));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 6;
-        gridBagConstraints.gridy = 6;
-        gridBagConstraints.insets = new java.awt.Insets(1, 1, 1, 1);
-        add(Error, gridBagConstraints);
-
         jLabel28.setText("мм");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 8;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridx = 7;
+        gridBagConstraints.gridy = 3;
         add(jLabel28, gridBagConstraints);
-
-        jLabel30.setText("м3/ч");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 8;
-        gridBagConstraints.gridy = 5;
-        add(jLabel30, gridBagConstraints);
 
         jLabel31.setText("Па");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 8;
-        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridx = 7;
+        gridBagConstraints.gridy = 4;
         add(jLabel31, gridBagConstraints);
 
         jLabel32.setText("имп/м3");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 8;
-        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridx = 7;
+        gridBagConstraints.gridy = 5;
         add(jLabel32, gridBagConstraints);
 
-        jLabel33.setText("%");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 8;
-        gridBagConstraints.gridy = 6;
-        add(jLabel33, gridBagConstraints);
-
-        Ok.setText("Запись");
-        Ok.addActionListener(new java.awt.event.ActionListener() {
+        okButton.setText("Запись");
+        okButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                OkActionPerformed(evt);
+                okButtonActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 7;
         gridBagConstraints.gridwidth = 3;
-        add(Ok, gridBagConstraints);
+        add(okButton, gridBagConstraints);
 
-        Cancel.setText("Отмена");
+        cancelButton.setText("Отмена");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
         gridBagConstraints.gridy = 7;
         gridBagConstraints.gridwidth = 2;
-        gridBagConstraints.insets = new java.awt.Insets(8, 0, 8, 0);
-        add(Cancel, gridBagConstraints);
+        add(cancelButton, gridBagConstraints);
 
         KPV1.setColumns(3);
         KPV1.setText("1.3");
@@ -463,35 +478,48 @@ public class CounterAddPanel extends javax.swing.JPanel {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         add(KPV5, gridBagConstraints);
 
-        jScrollPane1.setPreferredSize(new java.awt.Dimension(150, 200));
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(150, 150));
 
-        addTable.setModel(tableModel);
+        addTable.setModel(addTableModel);
+        addTable.setColumnSelectionAllowed(true);
         addTable.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(addTable);
+        addTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 9;
+        gridBagConstraints.gridx = 8;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.gridheight = 7;
         add(jScrollPane1, gridBagConstraints);
 
-        jSpinner1.setModel(new javax.swing.SpinnerNumberModel(1, 1, 10, 1));
+        MRSpinner.setModel(new javax.swing.SpinnerNumberModel(Integer.valueOf(1), Integer.valueOf(1), null, Integer.valueOf(1)));
+        MRSpinner.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                MRSpinnerStateChanged(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 9;
+        gridBagConstraints.gridx = 8;
         gridBagConstraints.gridy = 0;
-        add(jSpinner1, gridBagConstraints);
+        add(MRSpinner, gridBagConstraints);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void OkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_OkActionPerformed
+    private void okButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_okButtonActionPerformed
         
-}//GEN-LAST:event_OkActionPerformed
+}//GEN-LAST:event_okButtonActionPerformed
+
+    private void MRSpinnerStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_MRSpinnerStateChanged
+
+        //JComponent editor = MRSpinner.getEditor();
+        //String value = editor.toString();
+        //System.out.println(value);
+
+        //int value = MRSpinner.getValue();
+        //addTableModel.setRows(value);
+    }//GEN-LAST:event_MRSpinnerStateChanged
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Cancel;
     private javax.swing.JTextField Channel;
-    private javax.swing.JTextField DIH;
-    private javax.swing.JTextField DIL;
-    private javax.swing.JTextField Error;
     private javax.swing.JTextField IC;
     private javax.swing.JTextField KPE1;
     private javax.swing.JTextField KPE2;
@@ -503,11 +531,12 @@ public class CounterAddPanel extends javax.swing.JPanel {
     private javax.swing.JTextField KPV3;
     private javax.swing.JTextField KPV4;
     private javax.swing.JTextField KPV5;
-    private javax.swing.JButton Ok;
+    private javax.swing.JSpinner MRSpinner;
     private javax.swing.JTextField PL;
     private javax.swing.JTextField Type;
     private javax.swing.JTextField UD;
     private javax.swing.JTable addTable;
+    private javax.swing.JButton cancelButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -524,14 +553,10 @@ public class CounterAddPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
@@ -539,6 +564,6 @@ public class CounterAddPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JSpinner jSpinner1;
+    private javax.swing.JButton okButton;
     // End of variables declaration//GEN-END:variables
 }

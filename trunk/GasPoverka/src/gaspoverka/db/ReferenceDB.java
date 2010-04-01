@@ -3,6 +3,7 @@ package gaspoverka.db;
 import gaspoverka.data.*;
 import org.hsqldb.jdbc.jdbcDataSource;
 import java.sql.*;
+import java.util.*;
 
 public class ReferenceDB {
 
@@ -11,6 +12,11 @@ public class ReferenceDB {
 
     public ReferenceDB(Reference ref) {
         this.ref = ref;
+    }
+
+    public ReferenceDB()
+    {
+
     }
 
     private void connect() {
@@ -36,7 +42,7 @@ public class ReferenceDB {
 
     }
 
-    public void saveRef() {
+    public void save() {
         connect();
         int result;
         try {
@@ -83,10 +89,9 @@ public class ReferenceDB {
 
     }
 
-    public void loadRef(String type) {
+    public void load(String type) {
         connect();
         ResultSet resultCounter;
-        ResultSet resultKP;
         ResultSet resultMR;
 
         try {
@@ -133,5 +138,65 @@ public class ReferenceDB {
         }
 
 
+    }
+
+    public Vector getTable() {
+        connect();
+        Statement stat;
+        ResultSet res = null;
+        Vector vector = new Vector();
+        try {
+            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
+            String query = "SELECT "
+                    + "TYPE, CHANNEL, UDIAMETER, PRESSURELEAK, IMPULSECOUNT, MINIMPULSECOUNT "
+                    + "FROM REFENCE";
+            res = stat.executeQuery(query);
+            fin();
+            res.beforeFirst();
+            while (res.next()) {
+                Vector row = new Vector();
+                row.add(res.getString(1));
+                row.add(res.getInt(2));
+                row.add(res.getInt(3));
+                row.add(res.getInt(4));
+                row.add(res.getInt(5));
+                row.add(res.getInt(6));
+                vector.add(row);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return vector;
+
+    }
+
+    public Vector getList() {
+       connect();
+        Statement stat;
+        ResultSet res = null;
+        Vector vector = new Vector();
+        try {
+            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
+            String query = "SELECT "
+                    + "TYPE "
+                    + "FROM REFENCE";
+            res = stat.executeQuery(query);
+            fin();
+            res.beforeFirst();
+            while (res.next()) {
+                Vector row = new Vector();
+                row.add(res.getString(1));
+                vector.add(row);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return vector;
     }
 }

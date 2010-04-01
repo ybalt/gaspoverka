@@ -22,11 +22,11 @@ public class Counters extends Observable {
     }
 
     public void save() {
-        db.saveCounter();
+        db.save();
     }
 
     public void load(String type) {
-        db.loadCounter(type);
+        db.load(type);
         notifyObservers();
     }
 

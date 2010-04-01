@@ -1,6 +1,5 @@
 package gaspoverka.table;
 
-import gaspoverka.data.*;
 import gaspoverka.db.*;
 
 import javax.swing.table.*;

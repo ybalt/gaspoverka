@@ -81,7 +81,7 @@ public class MainFrame extends JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ArchCounterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ArchCounterActionPerformed
-        CounterEdit edit = new CounterEdit();
+        EditCounters edit = new EditCounters();
         edit.setVisible(true);
         edit.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
     }//GEN-LAST:event_ArchCounterActionPerformed

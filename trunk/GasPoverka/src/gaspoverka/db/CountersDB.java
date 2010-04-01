@@ -13,9 +13,40 @@ public class CountersDB {
     public CountersDB(Counters counter) {
         this.counter = counter;
     }
+
     public CountersDB() {
     }
-    public Vector getTable(){
+
+    public Vector getList() {
+        connect();
+        Statement stat;
+        ResultSet res = null;
+        Vector vector = new Vector();
+        try {
+            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
+            String query = "SELECT "
+                    + "TYPE "
+                    + "FROM COUNTERS";
+            res = stat.executeQuery(query);
+            fin();
+            res.beforeFirst();
+            while (res.next()) {
+                Vector row = new Vector();
+                row.add(res.getString(1));
+                vector.add(row);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return vector;
+
+       
+    }
+
+    public Vector getTable() {
         connect();
         Statement stat;
         ResultSet res = null;
@@ -37,15 +68,16 @@ public class CountersDB {
                 row.add(res.getInt(4));
                 row.add(res.getInt(5));
                 vector.add(row);
-        }
+            }
 
-        }catch (Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
         return vector;
 
     }
+
     private void connect() {
         String db_name = ".//db//arch";
         try {
@@ -69,7 +101,7 @@ public class CountersDB {
 
     }
 
-    public void saveCounter() {
+    public void save() {
         connect();
         int result;
         try {
@@ -129,7 +161,7 @@ public class CountersDB {
 
     }
 
-    public void loadCounter(String type) {
+    public void load(String type) {
         connect();
         ResultSet resultCounter;
         ResultSet resultKP;
@@ -141,7 +173,7 @@ public class CountersDB {
                     + "FROM COUNTERS WHERE TYPE = ?",
                     ResultSet.TYPE_SCROLL_INSENSITIVE,
                     ResultSet.CONCUR_READ_ONLY);
-            
+
             loadCounter.setString(1, type);
 
             resultCounter = loadCounter.executeQuery();
@@ -199,6 +231,18 @@ public class CountersDB {
 
     }
 
+    private void execQuery(String string) {
+        Statement stat;
+        try {
+            stat = conn.createStatement();
+            stat.executeUpdate(string);
+            conn.commit();
+            stat.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public void deleteTables() {
         connect();
         String query;
@@ -250,17 +294,5 @@ public class CountersDB {
                 + "MEDSQDEV FLOAT, RANDERROR FLOAT, RELATIVERROR FLOAT)";
         execQuery(query);
         fin();
-    }
-
-    private void execQuery(String string) {
-        Statement stat;
-        try {
-            stat = conn.createStatement();
-            stat.executeUpdate(string);
-            conn.commit();
-            stat.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 }

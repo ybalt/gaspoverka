@@ -3,6 +3,7 @@ package gaspoverka.data;
 import gaspoverka.db.*;
 
 public class Reference {
+
     private String Type;
     private int Channel;
     private int UDiameter;
@@ -10,22 +11,21 @@ public class Reference {
     private int ImpulseCount;
     public MeasureRange mr;
     private int MinImpulseCount;
-
     private ReferenceDB db;
 
     public Reference() {
-        db = new gaspoverka.db.ReferenceDB(this);
+        db = new ReferenceDB(this);
     }
 
-    public void save()
-    {
-        db.saveRef();
+    public void save() {
+        db.save();
     }
+
     public void load(String type) {
-        db.loadRef(type);
+        db.load(type);
     }
-    public void free()
-    {
+
+    public void free() {
         this.setType("");
         this.setChannel(0);
         this.setUDiameter(0);
@@ -35,6 +35,7 @@ public class Reference {
         this.mr = null;
 
     }
+
     private void createStub() {
         String type = "ЛГЕ-25 (G16РГА)";
         this.mr = new MeasureRange(2);
@@ -65,7 +66,6 @@ public class Reference {
         this.mr.print();
 
     }
-
 
     public int getMinImpulseCount() {
         return MinImpulseCount;
@@ -114,5 +114,4 @@ public class Reference {
     public void setImpulseCount(int ImpulseCount) {
         this.ImpulseCount = ImpulseCount;
     }
-    
 }

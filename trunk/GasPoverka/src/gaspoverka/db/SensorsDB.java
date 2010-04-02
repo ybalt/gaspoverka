@@ -60,9 +60,7 @@ public class SensorsDB {
                 conn.rollback();
             }
             saveSens.close();
-
             fin();
-
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -73,7 +71,8 @@ public class SensorsDB {
 
     public void load(String type) {
         connect();
-        ResultSet resultSens;
+        ResultSet resultCounter;
+        ResultSet resultMR;
 
         try {
             PreparedStatement loadRef = conn.prepareStatement("SELECT "
@@ -83,18 +82,19 @@ public class SensorsDB {
                     ResultSet.CONCUR_READ_ONLY);
             loadRef.setString(1, type);
 
-            resultSens = loadRef.executeQuery();
-            resultSens.beforeFirst();
-            if (!resultSens.next()) {
+            resultCounter = loadRef.executeQuery();
+            resultCounter.beforeFirst();
+            if (!resultCounter.next()) {
                 System.out.println("sensor not found");
                 return;
             }
-            sens.setType(resultSens.getString(1));
-            sens.setChannel(resultSens.getInt(2));
-            sens.setMRL(resultSens.getFloat(3));
-            sens.setMRH(resultSens.getFloat(4));
-            sens.setError(resultSens.getInt(5));
-            sens.setInfoOut(resultSens.getString(6));
+            sens.setType(resultCounter.getString(1));
+            sens.setChannel(resultCounter.getInt(2));
+            sens.setMRL(resultCounter.getFloat(3));
+            sens.setMRH(resultCounter.getFloat(4));
+            sens.setError(resultCounter.getInt(5));
+            sens.setInfoOut(resultCounter.getString(6));
+
             fin();
         } catch (Exception e) {
             e.printStackTrace();
@@ -103,32 +103,6 @@ public class SensorsDB {
 
     }
 
-    public Vector getList() {
-        connect();
-        Statement stat;
-        ResultSet res = null;
-        Vector vector = new Vector();
-        try {
-            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
-                    ResultSet.CONCUR_READ_ONLY);
-            String query = "SELECT "
-                    + "TYPE "
-                    + "FROM SENSORS";
-            res = stat.executeQuery(query);
-            fin();
-            res.beforeFirst();
-            while (res.next()) {
-                Vector row = new Vector();
-                row.add(res.getString(1));
-                vector.add(row);
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return vector;
-    }
     public Vector getTable() {
         connect();
         Statement stat;
@@ -162,4 +136,30 @@ public class SensorsDB {
 
     }
 
+    public Vector getList() {
+        connect();
+        Statement stat;
+        ResultSet res = null;
+        Vector vector = new Vector();
+        try {
+            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
+            String query = "SELECT "
+                    + "TYPE "
+                    + "FROM SENSORS";
+            res = stat.executeQuery(query);
+            fin();
+            res.beforeFirst();
+            while (res.next()) {
+                Vector row = new Vector();
+                row.add(res.getString(1));
+                vector.add(row);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return vector;
+    }
 }

@@ -1,20 +1,12 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
 package gaspoverka.table;
 
 import gaspoverka.data.*;
 import javax.swing.table.*;
 import java.util.*;
 
-/**
- *
- * @author Administrator
- */
 public class MRTableModel extends AbstractTableModel {
 
-    Counters counter;
+    MeasureRange mr;
     public static final int MRH_INDEX = 0;
     public static final int MRL_INDEX = 1;
     public static final int Error_INDEX = 2;
@@ -22,10 +14,8 @@ public class MRTableModel extends AbstractTableModel {
     protected Vector dataVector;
     boolean edit = false;
 
-    public MRTableModel() {
-        dataVector = new Vector();
-        String[] st = {"", "", ""};
-        dataVector.add(st);
+    public MRTableModel(String type) {
+       set(type);
     }
 
     @Override
@@ -33,25 +23,25 @@ public class MRTableModel extends AbstractTableModel {
         return columnNames[column];
     }
 
-    public void set(Counters counter) {
-        dataVector.clear();
-        this.counter = counter;
-        for (int i = 1; i <= counter.mr.getNum(); i++) {
-            dataVector.add(counter.mr.getTable(i));
-        }
-        fireTableChanged(null); // notify everyone that we have a new table.
+    public void set(String type) {
+        mr = new MeasureRange();
+        dataVector = new Vector();
+        mr.load(type);
+        dataVector = mr.getTable();
+        fireTableChanged(null); 
     }
-    public void setRows(int i) {
+    
+    public void setAddMode() {
         dataVector.clear();
-        for (int j = 0; j<i; j++) {
-            Vector v = new Vector();
-            v.add(Float.valueOf("0"));
-            v.add(Float.valueOf("0"));
-            v.add(Integer.valueOf("0"));
-            dataVector.add(v);
-        }
-
+        Vector v = new Vector();
+        v.add(Float.valueOf("0"));
+        v.add(Float.valueOf("0"));
+        v.add(Integer.valueOf("0"));
+        dataVector.add(v);
+        setEdit(true);
+        fireTableChanged(null);
     }
+    
     @Override
     public Class getColumnClass(int column) {
         switch (column) {
@@ -67,10 +57,30 @@ public class MRTableModel extends AbstractTableModel {
     }
 
     public Object getValueAt(int row, int col) {
-        return ((Vector) dataVector.get(row)).get(col);
+        switch (col) {
+             case MRH_INDEX:
+                return mr.getMRH(row+1);
+             case MRL_INDEX:
+                return mr.getMRL(row+1);
+             case Error_INDEX:
+                return mr.getError(row+1);
+             default:
+                return new Object();
+         }
 
     }
-
+    @Override
+    public void setValueAt(Object value, int row, int col) {
+        switch (col) {
+             case MRH_INDEX:
+                mr.setMRH(row+1, (Float)value);
+             case MRL_INDEX:
+                mr.setMRL(row+1, (Float)value);
+             case Error_INDEX:
+                mr.setError(row+1, (Integer)value);
+         }
+         fireTableChanged(null);
+    }
     public int getRowCount() {
         return dataVector.size();
     }

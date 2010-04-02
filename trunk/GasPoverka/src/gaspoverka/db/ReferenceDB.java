@@ -62,23 +62,6 @@ public class ReferenceDB {
                 conn.rollback();
             }
             saveRef.close();
-
-            PreparedStatement saveMR = conn.prepareStatement("INSERT INTO MEASURERANGE"
-                    + "(TYPE, NUMBER, MEASURERANGELOW, MEASURERANGEHIGH, ERROR) "
-                    + "VALUES (?,?,?,?,?)");
-            for (int i = 1; i <= ref.mr.getNum(); i++) {
-                saveMR.setString(1, ref.getType());
-                saveMR.setInt(2, ref.mr.getNumber(i));
-                saveMR.setFloat(3, ref.mr.getMRL(i));
-                saveMR.setFloat(4, ref.mr.getMRH(i));
-                saveMR.setInt(5, ref.mr.getError(i));
-                result = saveMR.executeUpdate();
-                if (result == 0) {
-                    conn.rollback();
-                }
-
-            }
-            saveMR.close();
             fin();
 
 
@@ -114,24 +97,6 @@ public class ReferenceDB {
             ref.setPressureLeak(resultCounter.getInt(4));
             ref.setImpulseCount(resultCounter.getInt(5));
             ref.setMinImpulseCount(resultCounter.getInt(6));
-
-           PreparedStatement loadMR = conn.prepareStatement("SELECT "
-                    + "TYPE, NUMBER, MEASURERANGELOW, MEASURERANGEHIGH, ERROR "
-                    + "FROM MEASURERANGE WHERE TYPE = ?",
-                    ResultSet.TYPE_SCROLL_INSENSITIVE,
-                    ResultSet.CONCUR_READ_ONLY);
-            loadMR.setString(1, type);
-            resultMR = loadMR.executeQuery();
-            if (!resultMR.next()) {
-                System.out.println("mr not found");
-                return;
-            }
-            resultMR.last();
-            ref.mr = new MeasureRange(resultMR.getRow());
-            resultMR.beforeFirst();
-            while (resultMR.next()) {
-                ref.mr.setMR(resultMR.getInt(2), resultMR.getFloat(3), resultMR.getFloat(4), resultMR.getInt(4));
-            }
             fin();
         } catch (Exception e) {
             e.printStackTrace();

@@ -32,9 +32,7 @@ public class CountersDB {
             fin();
             res.beforeFirst();
             while (res.next()) {
-                Vector row = new Vector();
-                row.add(res.getString(1));
-                vector.add(row);
+                vector.add(res.getString(1));
             }
 
         } catch (Exception e) {
@@ -42,8 +40,6 @@ public class CountersDB {
         }
 
         return vector;
-
-       
     }
 
     public Vector getTable() {
@@ -135,22 +131,6 @@ public class CountersDB {
 
             }
             saveKP.close();
-            PreparedStatement saveMR = conn.prepareStatement("INSERT INTO MEASURERANGE"
-                    + "(TYPE, NUMBER, MEASURERANGELOW, MEASURERANGEHIGH, ERROR) "
-                    + "VALUES (?,?,?,?,?)");
-            for (int i = 1; i <= counter.mr.getNum(); i++) {
-                saveMR.setString(1, counter.getType());
-                saveMR.setInt(2, counter.mr.getNumber(i));
-                saveMR.setFloat(3, counter.mr.getMRL(i));
-                saveMR.setFloat(4, counter.mr.getMRH(i));
-                saveMR.setInt(5, counter.mr.getError(i));
-                result = saveMR.executeUpdate();
-                if (result == 0) {
-                    conn.rollback();
-                }
-
-            }
-            saveMR.close();
             fin();
 
 
@@ -165,8 +145,6 @@ public class CountersDB {
         connect();
         ResultSet resultCounter;
         ResultSet resultKP;
-        ResultSet resultMR;
-
         try {
             PreparedStatement loadCounter = conn.prepareStatement("SELECT "
                     + "TYPE, CHANNEL, UDIAMETER, PRESSURELEAK, IMPULSECOUNT "
@@ -204,24 +182,6 @@ public class CountersDB {
             resultKP.beforeFirst();
             while (resultKP.next()) {
                 counter.kp.setKP(resultKP.getInt(2), resultKP.getFloat(3), resultKP.getInt(4));
-            }
-
-            PreparedStatement loadMR = conn.prepareStatement("SELECT "
-                    + "TYPE, NUMBER, MEASURERANGELOW, MEASURERANGEHIGH, ERROR "
-                    + "FROM MEASURERANGE WHERE TYPE = ?",
-                    ResultSet.TYPE_SCROLL_INSENSITIVE,
-                    ResultSet.CONCUR_READ_ONLY);
-            loadMR.setString(1, type);
-            resultMR = loadMR.executeQuery();
-            if (!resultMR.next()) {
-                System.out.println("mr not found");
-                return;
-            }
-            resultMR.last();
-            counter.mr = new MeasureRange(resultMR.getRow());
-            resultMR.beforeFirst();
-            while (resultMR.next()) {
-                counter.mr.setMR(resultMR.getInt(2), resultMR.getFloat(3), resultMR.getFloat(4), resultMR.getInt(4));
             }
             fin();
         } catch (Exception e) {

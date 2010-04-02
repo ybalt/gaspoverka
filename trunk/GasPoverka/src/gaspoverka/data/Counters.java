@@ -11,14 +11,11 @@ public class Counters extends Observable {
     private int PressureLeak;
     private int ImpulseCount;
     public CountersKP kp;
-    public MeasureRange mr;
     private CountersDB db;
 
     public Counters() {
         db = new gaspoverka.db.CountersDB(this);
         notifyObservers();
-        //createStub();
-        //save();
     }
 
     public void save() {
@@ -29,6 +26,16 @@ public class Counters extends Observable {
         db.load(type);
         notifyObservers();
     }
+    public void load() {
+        Vector v = db.getList();
+        load(String.valueOf(v.get(0)));
+        notifyObservers();
+    }
+
+    public String getFirst() {
+        Vector v = db.getList();
+        return String.valueOf(v.get(0));
+    }
 
     public void free() {
         this.setType("");
@@ -37,18 +44,18 @@ public class Counters extends Observable {
         this.setPressureLeak(0);
         this.setImpulseCount(0);
         this.kp = null;
-        this.mr = null;
+        //this.mr = null;
         notifyObservers();
     }
 
     private void createStub() {
         String type = "RVG (G25)";
         this.kp = new CountersKP(5);
-        this.mr = new MeasureRange(3);
+        //this.mr = new MeasureRange(3);
 
         setType(type);
         this.kp.setType(type);
-        this.mr.setType(type);
+        //this.mr.setType(type);
 
         setChannel(2);
         setUDiameter(50);
@@ -61,10 +68,7 @@ public class Counters extends Observable {
         kp.setKP(4, Float.valueOf("20"), 1);
         kp.setKP(5, Float.valueOf("40"), 1);
 
-        mr.setMR(1, Float.valueOf("40"), Float.valueOf("4"), 1);
-        mr.setMR(2, Float.valueOf("4"), Float.valueOf("2"), 2);
-        mr.setMR(3, Float.valueOf("4"), Float.valueOf("0.8"), 2);
-    }
+  }
 
     private void print() {
         System.out.print(this.getType());
@@ -78,7 +82,7 @@ public class Counters extends Observable {
         System.out.print(this.getImpulseCount());
         System.out.println();
         this.kp.print();
-        this.mr.print();
+        //this.mr.print();
 
     }
 

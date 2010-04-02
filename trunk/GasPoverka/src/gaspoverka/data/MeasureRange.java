@@ -1,44 +1,50 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package gaspoverka.data;
 
 import java.util.*;
+import gaspoverka.db.*;
 
 public class MeasureRange {
+
     private String Type;
     private int[] Number;
     private float[] MRL;
     private float[] MRH;
     private int[] Error;
     private int MRNUM;
+    private MeasureRangeDB db;
 
-
-    public MeasureRange(int i)
-    {
-        this.MRNUM = i;
-        this.Number = new int[i];
-        this.MRL = new float[i];
-        this.MRH = new float[i];
-        this.Error = new int[i];
+    public void save() {
+        db.save();
+    }
+    public void load(String type) {
+       db.load(type);
     }
 
-    public Vector getTable(int i) {
+    public MeasureRange()
+    {
+        db = new MeasureRangeDB(this);
+    }
+
+    public Vector getTable() {
         Vector vector = new Vector();
-        vector.add(this.getMRH(i));
-        vector.add(this.getMRL(i));
-        vector.add(this.getError(i));
+        for (int i=1; i<=MRNUM; i++) {
+                Vector row = new Vector();
+                row.add(this.getMRH(i));
+                row.add(this.getMRL(i));
+                row.add(this.getError(i));
+                vector.add(row);
+            }
         return vector;
     }
-    public void setMR(int Number, float MRL, float MRH, int Error) {
-        this.setNumber(Number ,Number);
-        this.setMRL(Number, MRL);
-        this.setMRH(Number, MRH);
-        this.setError(Number, Error);
-    }
     public int getNum() {return this.MRNUM;}
+
+    public void setNum(int num) {
+        this.MRNUM = num;
+        Number = new int[num];
+        MRL = new float[num];
+        MRH = new float[num];
+        Error = new int[num];
+    }
     public int getError(int i) {
         return Error[i-1];
     }

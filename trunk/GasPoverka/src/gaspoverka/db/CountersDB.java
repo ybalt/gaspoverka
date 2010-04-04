@@ -31,6 +31,7 @@ public class CountersDB {
             res = stat.executeQuery(query);
             fin();
             res.beforeFirst();
+            int i = 0;
             while (res.next()) {
                 vector.add(res.getString(1));
             }
@@ -38,7 +39,6 @@ public class CountersDB {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
         return vector;
     }
 
@@ -119,11 +119,11 @@ public class CountersDB {
             PreparedStatement saveKP = conn.prepareStatement("INSERT INTO COUNTERSKP"
                     + "(TYPE, KP, VALUE, ERROR) "
                     + "VALUES (?,?,?,?)");
-            for (int i = 1; i <= counter.kp.getNum(); i++) {
-                saveKP.setString(1, counter.getType());
-                saveKP.setInt(2, counter.kp.getKP(i));
-                saveKP.setFloat(3, counter.kp.getValue(i));
-                saveKP.setInt(4, counter.kp.getError(i));
+            for (int i = 1; i <= counter.getKP().getNum(); i++) {
+                saveKP.setString(1, counter.getKP().getType());
+                saveKP.setInt(2, counter.getKP().getKP(i));
+                saveKP.setFloat(3, counter.getKP().getValue(i));
+                saveKP.setInt(4, counter.getKP().getError(i));
                 result = saveKP.executeUpdate();
                 if (result == 0) {
                     conn.rollback();
@@ -131,6 +131,22 @@ public class CountersDB {
 
             }
             saveKP.close();
+            PreparedStatement saveMR = conn.prepareStatement("INSERT INTO MEASURERANGE"
+                    + "(TYPE, NUMBER, MEASURERANGELOW, MEASURERANGEHIGH, ERROR) "
+                    + "VALUES (?,?,?,?,?)");
+            for (int i = 1; i <= counter.getMR().getNum(); i++) {
+                saveMR.setString(1, counter.getMR().getType());
+                saveMR.setInt(2, counter.getMR().getNumber(i));
+                saveMR.setFloat(3, counter.getMR().getMRL(i));
+                saveMR.setFloat(4, counter.getMR().getMRH(i));
+                saveMR.setFloat(5, counter.getMR().getError(i));
+                result = saveMR.executeUpdate();
+                if (result == 0) {
+                    conn.rollback();
+                }
+
+            }
+            saveMR.close();
             fin();
 
 
@@ -145,6 +161,7 @@ public class CountersDB {
         connect();
         ResultSet resultCounter;
         ResultSet resultKP;
+        ResultSet resultMR;
         try {
             PreparedStatement loadCounter = conn.prepareStatement("SELECT "
                     + "TYPE, CHANNEL, UDIAMETER, PRESSURELEAK, IMPULSECOUNT "
@@ -178,10 +195,36 @@ public class CountersDB {
                 return;
             }
             resultKP.last();
-            counter.kp = new CountersKP(resultKP.getRow());
+            //counter.kp = new CountersKP(resultKP.getRow());
             resultKP.beforeFirst();
             while (resultKP.next()) {
-                counter.kp.setKP(resultKP.getInt(2), resultKP.getFloat(3), resultKP.getInt(4));
+                counter.getKP().setKP(resultKP.getInt(2), resultKP.getFloat(3), resultKP.getInt(4));
+            }
+
+            PreparedStatement loadMR = conn.prepareStatement("SELECT "
+                    + "TYPE, NUMBER, MEASURERANGELOW, MEASURERANGEHIGH, ERROR "
+                    + "FROM MEASURERANGE WHERE TYPE = ?",
+                    ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
+            loadMR.setString(1, type);
+            resultMR = loadMR.executeQuery();
+            if (!resultMR.next()) {
+                System.out.println("mr not found");
+                return;
+            }
+            resultMR.last();
+            resultMR.beforeFirst();
+            int i = 0;
+            while (resultMR.next()) {
+                i++;
+            }
+            counter.getMR().setNum(i);
+            resultMR.beforeFirst();
+            counter.getMR().setType(type);
+            while (resultMR.next()) {
+                counter.getMR().setMRH(resultMR.getInt(2), resultMR.getFloat(3));
+                counter.getMR().setMRL(resultMR.getInt(2), resultMR.getFloat(4));
+                counter.getMR().setError(resultMR.getInt(2), resultMR.getFloat(5));
             }
             fin();
         } catch (Exception e) {
@@ -206,6 +249,7 @@ public class CountersDB {
     public void deleteTables() {
         connect();
         String query;
+        
         query = "DROP TABLE COUNTERS";
         execQuery(query);
         query = "DROP TABLE REFERENCE";
@@ -224,7 +268,7 @@ public class CountersDB {
     public void createTables() {
         connect();
         String query;
-
+        
         query = "CREATE CACHED TABLE COUNTERS"
                 + "(TYPE CHAR(255),CHANNEL INTEGER,UDIAMETER INTEGER"
                 + ",PRESSURELEAK INTEGER,IMPULSECOUNT INTEGER)";
@@ -236,7 +280,7 @@ public class CountersDB {
         execQuery(query);
         query = "CREATE CACHED TABLE MEASURERANGE"
                 + "(TYPE CHAR(255),NUMBER INTEGER,MEASURERANGELOW FLOAT,"
-                + "MEASURERANGEHIGH FLOAT, ERROR INTEGER)";
+                + "MEASURERANGEHIGH FLOAT, ERROR FLOAT)";
         execQuery(query);
         query = "CREATE CACHED TABLE COUNTERSKP"
                 + "(TYPE CHAR(255),KP INTEGER,VALUE FLOAT,"

@@ -10,6 +10,7 @@ public class ReferenceDB {
     private Reference ref;
     private Connection conn;
 
+
     public ReferenceDB(Reference ref) {
         this.ref = ref;
     }
@@ -97,6 +98,32 @@ public class ReferenceDB {
             ref.setPressureLeak(resultCounter.getInt(4));
             ref.setImpulseCount(resultCounter.getInt(5));
             ref.setMinImpulseCount(resultCounter.getInt(6));
+
+             PreparedStatement loadMR = conn.prepareStatement("SELECT "
+                    + "TYPE, NUMBER, MEASURERANGELOW, MEASURERANGEHIGH, ERROR "
+                    + "FROM MEASURERANGE WHERE TYPE = ?",
+                    ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
+            loadMR.setString(1, type);
+            resultMR = loadMR.executeQuery();
+            if (!resultMR.next()) {
+                System.out.println("mr not found");
+                return;
+            }
+            resultMR.last();
+            resultMR.beforeFirst();
+            int i = 0;
+            while (resultMR.next()) {
+                i++;
+            }
+            ref.getMR().setNum(i);
+            resultMR.beforeFirst();
+            ref.getMR().setType(type);
+            while (resultMR.next()) {
+                ref.getMR().setMRH(resultMR.getInt(2), resultMR.getFloat(3));
+                ref.getMR().setMRL(resultMR.getInt(2), resultMR.getFloat(4));
+                ref.getMR().setError(resultMR.getInt(2), resultMR.getFloat(5));
+            }
             fin();
         } catch (Exception e) {
             e.printStackTrace();
@@ -115,7 +142,7 @@ public class ReferenceDB {
                     ResultSet.CONCUR_READ_ONLY);
             String query = "SELECT "
                     + "TYPE, CHANNEL, UDIAMETER, PRESSURELEAK, IMPULSECOUNT, MINIMPULSECOUNT "
-                    + "FROM REFENCE";
+                    + "FROM REFERENCE";
             res = stat.executeQuery(query);
             fin();
             res.beforeFirst();
@@ -148,14 +175,13 @@ public class ReferenceDB {
                     ResultSet.CONCUR_READ_ONLY);
             String query = "SELECT "
                     + "TYPE "
-                    + "FROM REFENCE";
+                    + "FROM REFERENCE";
             res = stat.executeQuery(query);
             fin();
             res.beforeFirst();
             while (res.next()) {
-                Vector row = new Vector();
-                row.add(res.getString(1));
-                vector.add(row);
+                vector.add(res.getString(1));
+                
             }
 
         } catch (Exception e) {

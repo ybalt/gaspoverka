@@ -1,7 +1,6 @@
 package gaspoverka.data;
 
 import java.util.*;
-import gaspoverka.db.*;
 
 public class MeasureRange {
 
@@ -9,20 +8,12 @@ public class MeasureRange {
     private int[] Number;
     private float[] MRL;
     private float[] MRH;
-    private int[] Error;
+    private float[] Error;
     private int MRNUM;
-    private MeasureRangeDB db;
-
-    public void save() {
-        db.save();
-    }
-    public void load(String type) {
-       db.load(type);
-    }
-
+    
     public MeasureRange()
     {
-        db = new MeasureRangeDB(this);
+        
     }
 
     public Vector getTable() {
@@ -43,18 +34,24 @@ public class MeasureRange {
         Number = new int[num];
         MRL = new float[num];
         MRH = new float[num];
-        Error = new int[num];
+        Error = new float[num];
     }
-    public int getError(int i) {
+    public void setMR(int Number, float MRH, float MRL, float Error) {
+        setNumber(Number, Number);
+        setMRH(Number, MRH);
+        setMRL(Number, MRL);
+        setError(Number, Error);
+    }
+    public float getError(int i) {
         return Error[i-1];
     }
 
-    public void setError(int i, int Error) {
+    public void setError(int i, float Error) {
         this.Error[i-1] = Error;
     }
 
     public float getMRH(int i) {
-        return MRH[i-1];
+       return MRH[i-1];
     }
 
     public void setMRH(int i, float MRH) {

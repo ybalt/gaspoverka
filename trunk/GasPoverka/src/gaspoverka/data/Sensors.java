@@ -12,7 +12,52 @@ public class Sensors {
 
     private SensorsDB db;
 
+    public Sensors() 
+    {
+        db = new SensorsDB();
+    }
+
     public void save() {
+        db.save();
+    }
+
+    public void createStub() {
+        String type;
+
+        type = "ABB-264AS";
+        setType(type);
+        setChannel(4);
+        setMRH(Float.valueOf("100"));
+        setMRL(Float.valueOf("90"));
+        setError(Integer.valueOf("1"));
+        setInfoOut("4-20мА (HAPT)");
+        db.save();
+
+        type = "ABB-264AS";
+        setType(type);
+        setChannel(7);
+        setMRH(Float.valueOf("100"));
+        setMRL(Float.valueOf("90"));
+        setError(Integer.valueOf("1"));
+        setInfoOut("4-20мА (HAPT)");
+        db.save();
+
+        type = "ТСПУ P-100";
+        setType(type);
+        setChannel(5);
+        setMRH(Float.valueOf("50"));
+        setMRL(Float.valueOf("0"));
+        setError(Integer.valueOf("1"));
+        setInfoOut("4-20мА");
+        db.save();
+
+        type = "ТСПУ P-100";
+        setType(type);
+        setChannel(8);
+        setMRH(Float.valueOf("50"));
+        setMRL(Float.valueOf("0"));
+        setError(Integer.valueOf("1"));
+        setInfoOut("4-20мА");
         db.save();
     }
 

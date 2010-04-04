@@ -13,9 +13,36 @@ public class CounterPanel extends JPanel {
     public CounterPanel(String type) {
         counter = new Counters();
         counter.load(type);
-        addTableModel = new MRTableModel(type);
+        addTableModel = new MRTableModel();
         initComponents();
         update(type);
+    }
+
+    public void updateCounter(String type) {
+        
+        //counter.tabl();
+        //counter.createStub();
+        //counter.save();
+        /*
+        counter.setType(Type.getText());
+        counter.setChannel(Integer.valueOf(Channel.getText()));
+        counter.setUDiameter(Integer.valueOf(UD.getText()));
+        counter.setPressureLeak(Integer.valueOf(PL.getText()));
+        counter.setImpulseCount(Integer.valueOf(IC.getText()));
+
+        counter.getKP().setKP(1, Float.valueOf(KPV1.getText()), Integer.getInteger(KPE1.getText()));
+        counter.getKP().setKP(2, Float.valueOf(KPV2.getText()), Integer.getInteger(KPE2.getText()));
+        counter.getKP().setKP(3, Float.valueOf(KPV3.getText()), Integer.getInteger(KPE3.getText()));
+        counter.getKP().setKP(4, Float.valueOf(KPV4.getText()), Integer.getInteger(KPE4.getText()));
+        counter.getKP().setKP(5, Float.valueOf(KPV5.getText()), Integer.getInteger(KPE5.getText()));
+        try {
+            addTableModel.update(counter.getMR());
+            counter.save();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+            */
+
     }
 
     public void update(String type) {
@@ -27,18 +54,18 @@ public class CounterPanel extends JPanel {
             PL.setText(String.valueOf(counter.getPressureLeak()));
             IC.setText(String.valueOf(counter.getImpulseCount()));
 
-            KPV1.setText(String.valueOf(counter.kp.getValue(1)));
-            KPV2.setText(String.valueOf(counter.kp.getValue(2)));
-            KPV3.setText(String.valueOf(counter.kp.getValue(3)));
-            KPV4.setText(String.valueOf(counter.kp.getValue(4)));
-            KPV5.setText(String.valueOf(counter.kp.getValue(5)));
+            KPV1.setText(String.valueOf(counter.getKP().getValue(1)));
+            KPV2.setText(String.valueOf(counter.getKP().getValue(2)));
+            KPV3.setText(String.valueOf(counter.getKP().getValue(3)));
+            KPV4.setText(String.valueOf(counter.getKP().getValue(4)));
+            KPV5.setText(String.valueOf(counter.getKP().getValue(5)));
 
-            KPE1.setText(String.valueOf(counter.kp.getError(1)));
-            KPE2.setText(String.valueOf(counter.kp.getError(2)));
-            KPE3.setText(String.valueOf(counter.kp.getError(3)));
-            KPE4.setText(String.valueOf(counter.kp.getError(4)));
-            KPE5.setText(String.valueOf(counter.kp.getError(5)));
-            addTableModel.set(type);
+            KPE1.setText(String.valueOf(counter.getKP().getError(1)));
+            KPE2.setText(String.valueOf(counter.getKP().getError(2)));
+            KPE3.setText(String.valueOf(counter.getKP().getError(3)));
+            KPE4.setText(String.valueOf(counter.getKP().getError(4)));
+            KPE5.setText(String.valueOf(counter.getKP().getError(5)));
+            addTableModel.reload(counter.getMR());
             MRSpinner.setValue(addTableModel.getRowCount());
         } catch (Exception e) {
             e.printStackTrace();
@@ -65,7 +92,8 @@ public class CounterPanel extends JPanel {
         KPV5.setEnabled(value);
         MRSpinner.setEnabled(value);
         addTable.setEnabled(value);
-  }
+        addTableModel.setEdit(value);
+    }
 
     public void setClear() {
         String text = new String("");
@@ -87,14 +115,12 @@ public class CounterPanel extends JPanel {
         KPV4.setText(text);
         KPV5.setText(text);
         MRSpinner.setValue(1);
-        addTableModel.setAddMode();
+        addTableModel.setMRRow(1);
 
     }
 
     private void MRSpinnerStateChanged(javax.swing.event.ChangeEvent evt) {
-
-        String spin = ((JSpinner.DefaultEditor) (MRSpinner.getEditor())).getTextField().getText();
-        //addTableModel.setAddRow(Integer.valueOf(spin));
+        addTableModel.setMRRow((Integer) MRSpinner.getValue());
     }
 
     private void initComponents() {

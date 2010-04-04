@@ -19,7 +19,6 @@ public class EditCounters extends JFrame {
         this.setPanelData(this.counter.getFirst());
         cPanel.Enabled(false);
         cTable.setRowSelectionInterval(0, 0);
-
     }
 
     private void initComponents() {
@@ -102,15 +101,22 @@ public class EditCounters extends JFrame {
         cancelButton.setEnabled(true);
         cPanel.setClear();
     }
+
     private void okButtonActionPerformed(java.awt.event.ActionEvent evt) {
+        cPanel.updateCounter(counter.getType());
+        this.setPanelData(this.counter.getFirst());
+        cPanel.Enabled(false);
+        cTable.setRowSelectionInterval(0, 0);
 
     }
+
     private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {
         cPanel.Enabled(true);
         okButton.setEnabled(true);
         cancelButton.setEnabled(true);
         this.setPanelData(this.counter.getFirst());
     }
+
     private void setPanelData(String type) {
         try {
             System.out.println(type);

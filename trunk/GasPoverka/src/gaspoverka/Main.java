@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.UIManager;
 import java.awt.*;
 
+import gaspoverka.data.*;
+
 public class Main extends JFrame {
 
     private javax.swing.JMenu Arch;
@@ -15,9 +17,11 @@ public class Main extends JFrame {
     private javax.swing.JMenuItem RefPov;
     private javax.swing.JMenu Reference;
     private javax.swing.JMenuBar menuBar;
-    private javax.swing.JPanel Izm;
-    private javax.swing.JPanel Pov;
-    private javax.swing.JTabbedPane jtPane;
+    private JButton izmButton;
+    private JButton povButton;
+    private PoverkaIzm Izm;
+    private PoverkaPov Pov;
+    
 
     public Main() {
         initComponents();
@@ -40,10 +44,11 @@ public class Main extends JFrame {
         ArchCounter = new javax.swing.JMenuItem();
         ArchRefrence = new javax.swing.JMenuItem();
         ArchSensors = new javax.swing.JMenuItem();
-        jtPane = new javax.swing.JTabbedPane();
-        Izm = new javax.swing.JPanel();
-        Pov = new javax.swing.JPanel();
+        
+        izmButton = new JButton();
+        povButton = new JButton();
 
+        this.setTitle("ГАЗ-Поверка - ЗАО Белавтоматикасервис");
         this.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         Reference.setText("Аттестация");
@@ -70,6 +75,13 @@ public class Main extends JFrame {
         Arch.add(ArchCounter);
 
         ArchRefrence.setText("Эталоны");
+        ArchRefrence.addActionListener(new java.awt.event.ActionListener() {
+
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ArchRefrenceActionPerformed(evt);
+            }
+        });
+
         Arch.add(ArchRefrence);
 
         ArchSensors.setText("Датчики");
@@ -79,48 +91,66 @@ public class Main extends JFrame {
 
         setJMenuBar(menuBar);
         Container container = this.getContentPane();
+        
         GroupLayout layout = new GroupLayout(container);
         container.setLayout(layout);
         layout.setHorizontalGroup(
-                layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 600, Short.MAX_VALUE));
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(187, 187, 187)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(izmButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 133, Short.MAX_VALUE)
+                    .addComponent(povButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(202, 202, 202))
+        );
         layout.setVerticalGroup(
-                layout.createParallelGroup(GroupLayout.Alignment.LEADING).addGap(0, 400, Short.MAX_VALUE));
-        this.setTitle("ГАЗ-Поверка - ЗАО Белавтоматикасервис");
-        javax.swing.GroupLayout IzmLayout = new javax.swing.GroupLayout(Izm);
-        Izm.setLayout(IzmLayout);
-        IzmLayout.setHorizontalGroup(
-                IzmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE));
-        IzmLayout.setVerticalGroup(
-                IzmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 272, Short.MAX_VALUE));
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(136, 136, 136)
+                .addComponent(izmButton, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(povButton, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(157, Short.MAX_VALUE))
+        );
+        izmButton.setText("Измерение");
+        povButton.setText("Поверка");
 
-        jtPane.addTab("Измерение", Izm);
-
-        javax.swing.GroupLayout PovLayout = new javax.swing.GroupLayout(Pov);
-        Pov.setLayout(PovLayout);
-        PovLayout.setHorizontalGroup(
-                PovLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 395, Short.MAX_VALUE));
-        PovLayout.setVerticalGroup(
-                PovLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 272, Short.MAX_VALUE));
-
-        jtPane.addTab("Поверка", Pov);
-
-        //javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 600, Short.MAX_VALUE).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(jtPane, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)));
-        layout.setVerticalGroup(
-                layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGap(0, 400, Short.MAX_VALUE).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(jtPane, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)));
-
-
-
-
+        izmButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                izmButtonActionPerformed(evt);
+            }
+        });
+        povButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                povButtonActionPerformed(evt);
+            }
+        });
         pack();
     }
 
+    private void povButtonActionPerformed(java.awt.event.ActionEvent evt) {
+        //Sensors sens = new Sensors();
+        //sens.createStub();
+       
+        Pov = new PoverkaPov();
+        Pov.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        Pov.setVisible(true);
+    }
+    private void izmButtonActionPerformed(java.awt.event.ActionEvent evt) {
+        Izm = new PoverkaIzm();
+        Izm.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        Izm.setVisible(true);
+    }
+
     private void ArchCounterActionPerformed(java.awt.event.ActionEvent evt) {
-        EditCounters edit = new EditCounters();
-        edit.setVisible(true);
-        edit.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        EditCounters editC = new EditCounters();
+        editC.setVisible(true);
+        editC.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+    }
+    private void ArchRefrenceActionPerformed(java.awt.event.ActionEvent evt) {
+        EditReference editR = new EditReference();
+        editR.setVisible(true);
+        editR.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
     }
 
     public static void main(String[] args) {

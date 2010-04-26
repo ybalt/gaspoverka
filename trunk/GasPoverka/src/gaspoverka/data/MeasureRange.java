@@ -10,24 +10,25 @@ public class MeasureRange {
     private float[] MRH;
     private float[] Error;
     private int MRNUM;
-    
-    public MeasureRange()
-    {
-        
+
+    public MeasureRange() {
     }
 
     public Vector getTable() {
         Vector vector = new Vector();
-        for (int i=1; i<=MRNUM; i++) {
-                Vector row = new Vector();
-                row.add(this.getMRH(i));
-                row.add(this.getMRL(i));
-                row.add(this.getError(i));
-                vector.add(row);
-            }
+        for (int i = 1; i <= MRNUM; i++) {
+            Vector row = new Vector();
+            row.add(this.getMRH(i));
+            row.add(this.getMRL(i));
+            row.add(this.getError(i));
+            vector.add(row);
+        }
         return vector;
     }
-    public int getNum() {return this.MRNUM;}
+
+    public int getNum() {
+        return this.MRNUM;
+    }
 
     public void setNum(int num) {
         this.MRNUM = num;
@@ -36,42 +37,46 @@ public class MeasureRange {
         MRH = new float[num];
         Error = new float[num];
     }
-    public void setMR(int Number, float MRH, float MRL, float Error) {
-        setNumber(Number, Number);
-        setMRH(Number, MRH);
-        setMRL(Number, MRL);
-        setError(Number, Error);
+
+    public void setMR(int i, int Number, float MRH, float MRL, float Error) {
+        if (i < getNum()) {
+            setNumber(i, Number);
+            setMRH(i, MRH);
+            setMRL(i, MRL);
+            setError(i, Error);
+        }
     }
+
     public float getError(int i) {
-        return Error[i-1];
+        return Error[i];
     }
 
     public void setError(int i, float Error) {
-        this.Error[i-1] = Error;
+        this.Error[i] = Error;
     }
 
     public float getMRH(int i) {
-       return MRH[i-1];
+        return MRH[i];
     }
 
     public void setMRH(int i, float MRH) {
-        this.MRH[i-1] = MRH;
+        this.MRH[i] = MRH;
     }
 
     public float getMRL(int i) {
-        return MRL[i-1];
+        return MRL[i];
     }
 
     public void setMRL(int i, float MRL) {
-        this.MRL[i-1] = MRL;
+        this.MRL[i] = MRL;
     }
 
     public int getNumber(int i) {
-        return Number[i-1];
+        return Number[i];
     }
 
     public void setNumber(int i, int Number) {
-        this.Number[i-1] = Number;
+        this.Number[i] = Number;
     }
 
     public String getType() {
@@ -81,21 +86,4 @@ public class MeasureRange {
     public void setType(String Type) {
         this.Type = Type;
     }
-
-    
-
-    public void print()
-    {
-        for (int i=1; i<=MRNUM; i++) {
-            System.out.print(getNumber(i));
-            System.out.print(" ");
-            System.out.print(getMRL(i));
-            System.out.print("-");
-            System.out.print(getMRH(i));
-            System.out.print(" ");
-            System.out.print(getError(i));
-            System.out.println();
-        }
-    }
-    
 }

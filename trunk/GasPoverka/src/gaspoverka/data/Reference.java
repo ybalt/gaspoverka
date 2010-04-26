@@ -7,12 +7,12 @@ public class Reference {
 
     private String Type;
     private int Channel;
-    private int UDiameter;
-    private int PressureLeak;
-    private int ImpulseCount;
-    private int MinImpulseCount;
+    private float UD;
+    private float PL;
+    private float IC;
+    private float MIC;
     private ReferenceDB db;
-    private static MeasureRange mr;
+    private MeasureRange mr;
 
     public Reference() {
         db = new ReferenceDB(this);
@@ -26,99 +26,24 @@ public class Reference {
     public void load(String type) {
         db.load(type);
     }
-
-    public void loadFirst() {
-        Vector v = db.getList();
-        load(String.valueOf(v.get(0)));
+    
+    public void delete(String type)
+    {
+        db.delete(type);
     }
 
     public String[] getList() {
-        String[] str = new String[db.getList().size()];
-        for (int i = 0; i < db.getList().size(); i++) {
-            str[i] = String.valueOf(db.getList().get(i));
+        Vector v = db.getList();
+        String[] str = new String[v.size()];
+        for (int i = 0; i < v.size(); i++) {
+            str[i] = String.valueOf(v.get(i));
         }
         return str;
-
     }
 
     public String getFirst() {
         Vector v = db.getList();
         return String.valueOf(v.get(0));
-    }
-
-    public void free() {
-        this.setType("");
-        this.setChannel(0);
-        this.setUDiameter(0);
-        this.setPressureLeak(0);
-        this.setImpulseCount(0);
-        this.setMinImpulseCount(0);
-    }
-
-    public MeasureRange getMR() {
-        return mr;
-    }
-
-    public void createStub() {
-        String type = "ЛГЕ-25 (G16РГА)";
-        mr = new MeasureRange();
-        mr.setNum(2);
-
-        setType(type);
-        mr.setType(type);
-
-        setChannel(1);
-        setUDiameter(50);
-        setPressureLeak(20);
-        setImpulseCount(14025);
-        setMinImpulseCount(7012);
-
-        mr.setMR(1, Float.valueOf("25"), Float.valueOf("2.5"), Float.valueOf("0.25"));
-        mr.setMR(2, Float.valueOf("2.5"), Float.valueOf("1.25"), Float.valueOf("0.5"));
-        db.save();
-
-        type = "ЛГЕ-80 (G250 ЛГК80)";
-        mr = new MeasureRange();
-        mr.setNum(2);
-
-        setType(type);
-        mr.setType(type);
-
-        setChannel(2);
-        setUDiameter(80);
-        setPressureLeak(250);
-        setImpulseCount(560);
-        setMinImpulseCount(2240);
-
-        mr.setMR(1, Float.valueOf("25"), Float.valueOf("250"), Float.valueOf("0.25"));
-        mr.setMR(2, Float.valueOf("25"), Float.valueOf("12.5"), Float.valueOf("0.5"));
-        db.save();
-
-
-
-    }
-
-    private void print() {
-        System.out.print(this.getType());
-        System.out.print("-");
-        System.out.print(this.getChannel());
-        System.out.print("-");
-        System.out.print(this.getUDiameter());
-        System.out.print("-");
-        System.out.print(this.getPressureLeak());
-        System.out.print("-");
-        System.out.print(this.getImpulseCount());
-        System.out.println();
-
-
-    }
-
-    public int getMinImpulseCount() {
-        return MinImpulseCount;
-    }
-
-    public void setMinImpulseCount(int MinImpulseCount) {
-        this.MinImpulseCount = MinImpulseCount;
     }
 
     public int getChannel() {
@@ -129,12 +54,28 @@ public class Reference {
         this.Channel = Channel;
     }
 
-    public int getPressureLeak() {
-        return PressureLeak;
+    public float getIC() {
+        return IC;
     }
 
-    public void setPressureLeak(int PressureLeak) {
-        this.PressureLeak = PressureLeak;
+    public void setIC(float IC) {
+        this.IC = IC;
+    }
+
+    public float getMIC() {
+        return MIC;
+    }
+
+    public void setMIC(float MIC) {
+        this.MIC = MIC;
+    }
+
+    public float getPL() {
+        return PL;
+    }
+
+    public void setPL(float PL) {
+        this.PL = PL;
     }
 
     public String getType() {
@@ -145,19 +86,25 @@ public class Reference {
         this.Type = Type;
     }
 
-    public int getUDiameter() {
-        return UDiameter;
+    public float getUD() {
+        return UD;
     }
 
-    public void setUDiameter(int UDiameter) {
-        this.UDiameter = UDiameter;
+    public void setUD(float UD) {
+        this.UD = UD;
     }
 
-    public int getImpulseCount() {
-        return ImpulseCount;
+    public MeasureRange getMR() {
+        return mr;
     }
 
-    public void setImpulseCount(int ImpulseCount) {
-        this.ImpulseCount = ImpulseCount;
-    }
+    
+    
+
+    
+    
+
+    
+
+    
 }

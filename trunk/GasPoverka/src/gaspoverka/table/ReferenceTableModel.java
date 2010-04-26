@@ -11,10 +11,10 @@ public class ReferenceTableModel extends AbstractTableModel {
     private ReferenceDB db;
     public static final int Type_INDEX = 0;
     public static final int Channel_INDEX = 1;
-    public static final int UDiameter_INDEX = 2;
-    public static final int PressureLeak_INDEX = 3;
-    public static final int ImpulseCount_INDEX = 4;
-    public static final int MinImpulseCount_INDEX = 5;
+    public static final int UD_INDEX = 2;
+    public static final int PL_INDEX = 3;
+    public static final int IC_INDEX = 4;
+    public static final int MIC_INDEX = 5;
     protected String[] columnNames = {"Тип", "Канал", "Усл.диаметр", "Потеря давл.", "Коэф. передачи", "Мин. число имп."};
     protected Vector dataVector;
 
@@ -28,9 +28,9 @@ public class ReferenceTableModel extends AbstractTableModel {
         return columnNames[column];
     }
 
-    private void set() {
-        this.dataVector = db.getTable();
-        fireTableChanged(null); // notify everyone that we have a new table.
+    public void set() {
+        dataVector = db.getTable();
+        fireTableChanged(null);
     }
 
     @Override
@@ -39,11 +39,12 @@ public class ReferenceTableModel extends AbstractTableModel {
             case Type_INDEX:
                 return String.class;
             case Channel_INDEX:
-            case UDiameter_INDEX:
-            case PressureLeak_INDEX:
-            case ImpulseCount_INDEX:
-            case MinImpulseCount_INDEX:
                 return Integer.class;
+            case UD_INDEX:
+            case PL_INDEX:
+            case IC_INDEX:
+            case MIC_INDEX:
+                return Float.class;
             default:
                 return Object.class;
         }

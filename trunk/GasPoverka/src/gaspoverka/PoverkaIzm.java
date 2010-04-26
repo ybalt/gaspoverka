@@ -1,452 +1,355 @@
 package gaspoverka;
 
-import javax.swing.*;
 import gaspoverka.data.*;
+import gaspoverka.table.*;
 
-public class PoverkaIzm extends JFrame {
-    Counters cC;
-    Reference rR;
-    Sensors cT;
-    Sensors rT;
-    Sensors sP;
-    Sensors rP;
+public class PoverkaIzm extends javax.swing.JFrame {
+
+    Counters counter;
+    Reference refrence;
+    MRTableModel MRTM;
+    KPTableModel KPTM;
+    //IzmRefTableModel RITM;
+    //IzmCountTableModel CITM;
+    IzmDataTM dataTM;
+    IzmTableRender dataTR;
 
     public PoverkaIzm() {
-        cC = new Counters();
-        cC.loadFirst();
-        rR = new Reference();
-        rR.loadFirst();
+        counter = new Counters();
+        refrence = new Reference();
+        MRTM = new MRTableModel();
+        KPTM = new KPTableModel();
+        dataTM = new IzmDataTM();
+        dataTR = new IzmTableRender();
+        //RITM = new IzmRefTableModel();
+        //CITM = new IzmCountTableModel();
         initComponents();
+        setDefaultCloseOperation(javax.swing.WindowConstants.HIDE_ON_CLOSE);
+        setTitle("Измерение");
+        try {
 
+            dataTable.setDefaultRenderer(Class.forName("java.lang.Float"), dataTR);
+        } catch (ClassNotFoundException ex) {
+            ex.printStackTrace();
+        }
+
+        refreshData();
     }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        CounterNumber = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        PI = new javax.swing.JTextField();
-        Error = new javax.swing.JTextField();
-        Owner = new javax.swing.JTextField();
+        delIzmButton = new javax.swing.JButton();
+        newIzmButton = new javax.swing.JButton();
+        flushIzmButton = new javax.swing.JButton();
+        dataPanel = new javax.swing.JPanel();
+        jspData = new javax.swing.JScrollPane();
+        dataTable = new javax.swing.JTable();
+        RRL = new javax.swing.JLabel();
+        CVL = new javax.swing.JLabel();
+        RR = new javax.swing.JTextField();
+        CV = new javax.swing.JTextField();
+        devInfo = new javax.swing.JLayeredPane();
+        UD = new javax.swing.JTextField();
+        UDL = new javax.swing.JLabel();
+        PL = new javax.swing.JTextField();
+        PLL = new javax.swing.JLabel();
         IC = new javax.swing.JTextField();
-        Refresh = new javax.swing.JTextField();
-        ControlValue = new javax.swing.JTextField();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
-        counter = new javax.swing.JComboBox();
-        reference = new javax.swing.JComboBox();
-        refT = new javax.swing.JComboBox();
-        counT = new javax.swing.JComboBox();
-        refP = new javax.swing.JComboBox();
-        counP = new javax.swing.JComboBox();
-        jPanel3 = new javax.swing.JPanel();
-        jsRef = new javax.swing.JScrollPane();
-        RefT = new javax.swing.JTable();
-        jsCoun = new javax.swing.JScrollPane();
-        CounT = new javax.swing.JTable();
-        Start = new javax.swing.JButton();
-        Stop = new javax.swing.JButton();
-        Print = new javax.swing.JButton();
+        ICL = new javax.swing.JLabel();
+        jspdevInfoKP = new javax.swing.JScrollPane();
+        devInfoKP = new javax.swing.JTable();
+        jspDevInfoMR = new javax.swing.JScrollPane();
+        devInfoMR = new javax.swing.JTable();
+        devSelection = new javax.swing.JPanel();
+        devPane = new javax.swing.JLayeredPane();
+        devCB = new javax.swing.JComboBox();
+        devP = new javax.swing.JTextField();
+        devT = new javax.swing.JTextField();
+        devTL = new javax.swing.JLabel();
+        devPL = new javax.swing.JLabel();
+        refPane = new javax.swing.JLayeredPane();
+        refCB = new javax.swing.JComboBox();
+        refP = new javax.swing.JTextField();
+        refT = new javax.swing.JTextField();
+        refTL = new javax.swing.JLabel();
+        refPL = new javax.swing.JLabel();
+        startButton = new javax.swing.JButton();
+        stopButton = new javax.swing.JButton();
 
-        this.setTitle("Измерение");
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        delIzmButton.setText("Удалить");
+        delIzmButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                delIzmButtonActionPerformed(evt);
+            }
+        });
 
-        jLabel1.setText("Исходные данные");
+        newIzmButton.setText("Новое");
+        newIzmButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                newIzmButtonActionPerformed(evt);
+            }
+        });
 
-        jLabel2.setText("Счетчик газа №");
+        flushIzmButton.setText("Очистить");
 
-        CounterNumber.setText("jTextField1");
+        dataTable.setModel(dataTM);
+        jspData.setViewportView(dataTable);
 
-        jLabel4.setText("Предел измерения, м3/ч");
-
-        jLabel5.setText("Погрешность");
-
-        jLabel6.setText("Принадлежит");
-
-        jLabel7.setText("Коэф. передачи");
-
-        jLabel9.setText("Периодичность вывода");
-
-        jLabel10.setText("Контрольный объём");
-
-        PI.setText("jTextField2");
-
-        Error.setText("jTextField3");
-
-        Owner.setText("jTextField4");
-
-        IC.setText("jTextField5");
-
-        Refresh.setText("jTextField6");
-
-        ControlValue.setText("jTextField7");
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(68, 68, 68)
-                                .addComponent(jLabel1))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabel2))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabel4))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabel7))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabel6))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(jLabel5)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(IC, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
-                            .addComponent(Owner, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
-                            .addComponent(Error, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
-                            .addComponent(PI, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
-                            .addComponent(CounterNumber, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel10)
-                            .addComponent(jLabel9))
-                        .addGap(35, 35, 35)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(ControlValue, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)
-                            .addComponent(Refresh, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE))))
-                .addContainerGap())
+        javax.swing.GroupLayout dataPanelLayout = new javax.swing.GroupLayout(dataPanel);
+        dataPanel.setLayout(dataPanelLayout);
+        dataPanelLayout.setHorizontalGroup(
+            dataPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jspData, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 594, Short.MAX_VALUE)
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jLabel1)
+        dataPanelLayout.setVerticalGroup(
+            dataPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jspData, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+        );
+
+        RRL.setText("Пер. вывода");
+
+        CVL.setText("Контр. объем");
+
+        devInfo.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "Информация")));
+        UD.setBounds(110, 20, 60, 20);
+        devInfo.add(UD, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        UDL.setText("Условный диаметр");
+        UDL.setBounds(10, 20, 96, 14);
+        devInfo.add(UDL, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        PL.setBounds(110, 40, 60, 20);
+        devInfo.add(PL, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        PLL.setText("Потеря давления");
+        PLL.setBounds(10, 40, 89, 14);
+        devInfo.add(PLL, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        IC.setBounds(110, 60, 60, 20);
+        devInfo.add(IC, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        ICL.setText("Коэф. передачи");
+        ICL.setBounds(10, 60, 82, 14);
+        devInfo.add(ICL, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        jspdevInfoKP.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "Контр. точки"));
+
+        devInfoKP.setModel(KPTM);
+        devInfoKP.getTableHeader().setResizingAllowed(false);
+        devInfoKP.getTableHeader().setReorderingAllowed(false);
+        jspdevInfoKP.setViewportView(devInfoKP);
+
+        jspdevInfoKP.setBounds(130, 110, 180, 140);
+        devInfo.add(jspdevInfoKP, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        jspDevInfoMR.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "Диапазоны"));
+
+        devInfoMR.setModel(MRTM);
+        jspDevInfoMR.setViewportView(devInfoMR);
+
+        jspDevInfoMR.setBounds(0, 110, 130, 140);
+        devInfo.add(jspDevInfoMR, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        devPane.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "Счетчик")));
+
+        devCB.setModel(new javax.swing.DefaultComboBoxModel(counter.getList()));
+        devCB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                devCBActionPerformed(evt);
+            }
+        });
+        devCB.setBounds(10, 20, 100, 20);
+        devPane.add(devCB, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        devP.setBounds(60, 50, 50, 20);
+        devPane.add(devP, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        devT.setBounds(60, 80, 50, 20);
+        devPane.add(devT, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        devTL.setText("Т, С°");
+        devTL.setBounds(10, 80, 25, 14);
+        devPane.add(devTL, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        devPL.setText("P, кПа");
+        devPL.setBounds(10, 50, 32, 14);
+        devPane.add(devPL, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        refPane.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "Эталон")));
+        refPane.setName(""); // NOI18N
+
+        refCB.setModel(new javax.swing.DefaultComboBoxModel(refrence.getList()));
+        refCB.setBounds(10, 20, 100, 20);
+        refPane.add(refCB, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        refP.setBounds(60, 50, 50, 20);
+        refPane.add(refP, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        refT.setBounds(60, 80, 50, 20);
+        refPane.add(refT, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        refTL.setText("Т, С°");
+        refTL.setBounds(10, 80, 25, 14);
+        refPane.add(refTL, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        refPL.setText("P, кПа");
+        refPL.setBounds(10, 50, 32, 14);
+        refPane.add(refPL, javax.swing.JLayeredPane.DEFAULT_LAYER);
+
+        javax.swing.GroupLayout devSelectionLayout = new javax.swing.GroupLayout(devSelection);
+        devSelection.setLayout(devSelectionLayout);
+        devSelectionLayout.setHorizontalGroup(
+            devSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(devSelectionLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(refPane, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(CounterNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(PI, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Error, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Owner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel6))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(IC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel7))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Refresh, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel9))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(ControlValue, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel10))
+                .addComponent(devPane, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        devSelectionLayout.setVerticalGroup(
+            devSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(devSelectionLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(devSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(devPane, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(refPane, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jLabel11.setText("Рабочий эталон");
+        startButton.setText("Старт");
 
-        jLabel12.setText("Поверяемый счетчик");
-
-        jLabel13.setText("Температура эталона");
-
-        jLabel14.setText("Температура счетчика");
-
-        jLabel15.setText("Давление эталона");
-
-        jLabel16.setText("Давление счетчика");
-
-        counter.setModel(new javax.swing.DefaultComboBoxModel(cC.getList()));
-        counter.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
-            public void propertyChange(java.beans.PropertyChangeEvent evt) {
-                counterPropertyChange(evt);
-            }
-        });
-
-        reference.setModel(new javax.swing.DefaultComboBoxModel(rR.getList()));
-        reference.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
-            public void propertyChange(java.beans.PropertyChangeEvent evt) {
-                referencePropertyChange(evt);
-            }
-        });
-
-        refT.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        refT.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
-            public void propertyChange(java.beans.PropertyChangeEvent evt) {
-                refTPropertyChange(evt);
-            }
-        });
-
-        counT.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        counT.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
-            public void propertyChange(java.beans.PropertyChangeEvent evt) {
-                counTPropertyChange(evt);
-            }
-        });
-
-        refP.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        refP.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
-            public void propertyChange(java.beans.PropertyChangeEvent evt) {
-                refPPropertyChange(evt);
-            }
-        });
-
-        counP.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        counP.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
-            public void propertyChange(java.beans.PropertyChangeEvent evt) {
-                counPPropertyChange(evt);
-            }
-        });
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel11)
-                            .addComponent(jLabel12)
-                            .addComponent(jLabel13))
-                        .addGap(10, 10, 10)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(reference, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(counter, 0, 138, Short.MAX_VALUE)
-                            .addComponent(refT, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel14)
-                            .addComponent(jLabel15)
-                            .addComponent(jLabel16))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(refP, javax.swing.GroupLayout.Alignment.LEADING, 0, 140, Short.MAX_VALUE)
-                            .addComponent(counT, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(counP, 0, 140, Short.MAX_VALUE))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel11)
-                    .addComponent(counter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel12)
-                    .addComponent(reference, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel13)
-                    .addComponent(refT, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel14)
-                    .addComponent(counT, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel15)
-                    .addComponent(refP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(12, 12, 12)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel16)
-                    .addComponent(counP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(22, Short.MAX_VALUE))
-        );
-
-        jPanel3.setLayout(new javax.swing.BoxLayout(jPanel3, javax.swing.BoxLayout.LINE_AXIS));
-
-        RefT.setForeground(new java.awt.Color(255, 153, 51));
-        RefT.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null}
-            },
-            new String [] {
-                "G", "T", "V", "Vпр", "P"
-            }
-        ));
-        RefT.setGridColor(new java.awt.Color(255, 51, 51));
-        jsRef.setViewportView(RefT);
-
-        jPanel3.add(jsRef);
-
-        CounT.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null}
-            },
-            new String [] {
-                "G", "T", "V", "Vпр", "P"
-            }
-        ));
-        CounT.setGridColor(new java.awt.Color(102, 255, 102));
-        jsCoun.setViewportView(CounT);
-
-        jPanel3.add(jsCoun);
-
-        Start.setText("Старт");
-
-        Stop.setText("Стоп");
-
-        Print.setText("Отчет");
+        stopButton.setText("Стоп");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(devSelection, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addComponent(newIzmButton)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
+                                        .addComponent(delIzmButton)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(flushIzmButton))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addGap(10, 10, 10)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(CVL)
+                                            .addComponent(RRL))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                            .addComponent(CV, javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(RR, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(stopButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(startButton))))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(devInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 312, Short.MAX_VALUE))
+                    .addComponent(dataPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
-                .addGap(51, 51, 51)
-                .addComponent(Start)
-                .addGap(180, 180, 180)
-                .addComponent(Stop)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 192, Short.MAX_VALUE)
-                .addComponent(Print)
-                .addGap(41, 41, 41))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 629, Short.MAX_VALUE)
-                    .addContainerGap()))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(96, 96, 96)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Stop)
-                    .addComponent(Start)
-                    .addComponent(Print))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(241, 241, 241)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(52, Short.MAX_VALUE)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(devSelection, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(RRL)
+                            .addComponent(RR, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(startButton))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(CVL)
+                            .addComponent(CV, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(stopButton))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(flushIzmButton)
+                                .addComponent(delIzmButton))
+                            .addComponent(newIzmButton)))
+                    .addComponent(devInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 254, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(dataPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void newIzmButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newIzmButtonActionPerformed
+        dataTM.addRow();
+    }//GEN-LAST:event_newIzmButtonActionPerformed
+
+    private void delIzmButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_delIzmButtonActionPerformed
+        dataTM.delRow();
+    }//GEN-LAST:event_delIzmButtonActionPerformed
+
+    private void devCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_devCBActionPerformed
+        refreshData();
+    }//GEN-LAST:event_devCBActionPerformed
+
+    private void refreshData() {
+        counter.load((String) devCB.getSelectedItem());
+        UD.setText(String.valueOf(counter.getUD()));
+        PL.setText(String.valueOf(counter.getPL()));
+        IC.setText(String.valueOf(counter.getIC()));
+        MRTM.reload(counter.getMR());
+        KPTM.reload(counter.getKP());
     }
 
-    private void setPanel()
-    {
-        cC.load(counter.toString());
-        
-    }
-
-    private void counterPropertyChange(java.beans.PropertyChangeEvent evt) {
-        setPanel();
-    }
-
-    private void referencePropertyChange(java.beans.PropertyChangeEvent evt) {
-        // TODO add your handling code here:
-    }
-
-    private void refTPropertyChange(java.beans.PropertyChangeEvent evt) {
-        // TODO add your handling code here:
-    }
-
-    private void counTPropertyChange(java.beans.PropertyChangeEvent evt) {
-        // TODO add your handling code here:
-    }
-
-    private void refPPropertyChange(java.beans.PropertyChangeEvent evt) {
-        // TODO add your handling code here:
-    }
-
-    private void counPPropertyChange(java.beans.PropertyChangeEvent evt) {
-        // TODO add your handling code here:
-    }
-
-    /**
-    * @param args the command line arguments
-    */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
+
             public void run() {
                 new PoverkaIzm().setVisible(true);
             }
         });
     }
-
-    // Variables declaration - do not modify
-    private javax.swing.JTextField ControlValue;
-    private javax.swing.JTable CounT;
-    private javax.swing.JTextField CounterNumber;
-    private javax.swing.JTextField Error;
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField CV;
+    private javax.swing.JLabel CVL;
     private javax.swing.JTextField IC;
-    private javax.swing.JTextField Owner;
-    private javax.swing.JTextField PI;
-    private javax.swing.JButton Print;
-    private javax.swing.JTable RefT;
-    private javax.swing.JTextField Refresh;
-    private javax.swing.JButton Start;
-    private javax.swing.JButton Stop;
-    private javax.swing.JComboBox counP;
-    private javax.swing.JComboBox counT;
-    private javax.swing.JComboBox counter;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JScrollPane jsCoun;
-    private javax.swing.JScrollPane jsRef;
-    private javax.swing.JComboBox refP;
-    private javax.swing.JComboBox refT;
-    private javax.swing.JComboBox reference;
-    // End of variables declaration
-
+    private javax.swing.JLabel ICL;
+    private javax.swing.JTextField PL;
+    private javax.swing.JLabel PLL;
+    private javax.swing.JTextField RR;
+    private javax.swing.JLabel RRL;
+    private javax.swing.JTextField UD;
+    private javax.swing.JLabel UDL;
+    private javax.swing.JPanel dataPanel;
+    private javax.swing.JTable dataTable;
+    private javax.swing.JButton delIzmButton;
+    private javax.swing.JComboBox devCB;
+    private javax.swing.JLayeredPane devInfo;
+    private javax.swing.JTable devInfoKP;
+    private javax.swing.JTable devInfoMR;
+    private javax.swing.JTextField devP;
+    private javax.swing.JLabel devPL;
+    private javax.swing.JLayeredPane devPane;
+    private javax.swing.JPanel devSelection;
+    private javax.swing.JTextField devT;
+    private javax.swing.JLabel devTL;
+    private javax.swing.JButton flushIzmButton;
+    private javax.swing.JScrollPane jspData;
+    private javax.swing.JScrollPane jspDevInfoMR;
+    private javax.swing.JScrollPane jspdevInfoKP;
+    private javax.swing.JButton newIzmButton;
+    private javax.swing.JComboBox refCB;
+    private javax.swing.JTextField refP;
+    private javax.swing.JLabel refPL;
+    private javax.swing.JLayeredPane refPane;
+    private javax.swing.JTextField refT;
+    private javax.swing.JLabel refTL;
+    private javax.swing.JButton startButton;
+    private javax.swing.JButton stopButton;
+    // End of variables declaration//GEN-END:variables
 }

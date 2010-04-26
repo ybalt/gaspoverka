@@ -7,39 +7,83 @@ import java.util.*;
 
 public class ReferenceDB {
 
-    private Reference ref;
+    private Reference device;
     private Connection conn;
 
-
     public ReferenceDB(Reference ref) {
-        this.ref = ref;
+        this.device = ref;
     }
 
-    public ReferenceDB()
-    {
-
+    public ReferenceDB() {
     }
 
-    private void connect() {
-        String db_name = ".//db//arch";
+    public Vector getList() {
+        connect();
+        Statement stat;
+        ResultSet res = null;
+        Vector vector = new Vector();
         try {
-            jdbcDataSource dataSource = new jdbcDataSource();
-            dataSource.setDatabase("jdbc:hsqldb:" + db_name);
-            conn = dataSource.getConnection("sa", "");
-        } catch (SQLException ex2) {
-            ex2.printStackTrace();
-        }
-    }
+            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
+            String query = "SELECT "
+                    + "TYPE "
+                    + "FROM REF ORDER BY TYPE ASC";
+            res = stat.executeQuery(query);
+            fin();
+            res.beforeFirst();
+            while (res.next()) {
+                vector.add(res.getString(1));
+            }
+            if (vector.size() == 0) {
+                vector.add(new Object());
+            }
 
-    private void fin() {
-        try {
-            Statement st = conn.createStatement();
-            st.execute("SHUTDOWN");
-            conn.commit();
-            conn.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return vector;
+    }
+
+    public Vector getTable() {
+        connect();
+        Statement stat;
+        ResultSet res = null;
+        Vector vector = new Vector();
+        try {
+            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
+                    ResultSet.CONCUR_READ_ONLY);
+            String query = "SELECT "
+                    + "TYPE, CHANNEL, UD, PL, IC, MIC "
+                    + "FROM REF ORDER BY TYPE ASC";
+            res = stat.executeQuery(query);
+            fin();
+            res.beforeFirst();
+            while (res.next()) {
+                Vector row = new Vector();
+                row.add(res.getString(1));
+                row.add(res.getInt(2));
+                row.add(res.getFloat(3));
+                row.add(res.getFloat(4));
+                row.add(res.getFloat(5));
+                row.add(res.getFloat(6));
+                vector.add(row);
+            }
+            if (vector.size() == 0) {
+                Vector row = new Vector();
+                row.add(new Object());
+                row.add(new Object());
+                row.add(new Object());
+                row.add(new Object());
+                row.add(new Object());
+                row.add(new Object());
+                vector.add(row);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return vector;
 
     }
 
@@ -47,61 +91,76 @@ public class ReferenceDB {
         connect();
         int result;
         try {
-            PreparedStatement saveRef = conn.prepareStatement("INSERT INTO REFERENCE"
-                    + "(TYPE, CHANNEL, UDIAMETER, PRESSURELEAK, IMPULSECOUNT, MINIMPULSECOUNT)"
+            PreparedStatement saveDev = conn.prepareStatement("INSERT INTO REF"
+                    + "(TYPE, CHANNEL, UD, PL, IC, MIC)"
                     + "VALUES (?,?,?,?,?,?)");
 
-
-            saveRef.setString(1, ref.getType());
-            saveRef.setInt(2, ref.getChannel());
-            saveRef.setInt(3, ref.getUDiameter());
-            saveRef.setInt(4, ref.getPressureLeak());
-            saveRef.setInt(5, ref.getImpulseCount());
-            saveRef.setInt(6, ref.getMinImpulseCount());
-            result = saveRef.executeUpdate();
+            saveDev.setString(1, device.getType());
+            saveDev.setInt(2, device.getChannel());
+            saveDev.setFloat(3, device.getUD());
+            saveDev.setFloat(4, device.getPL());
+            saveDev.setFloat(5, device.getIC());
+            saveDev.setFloat(6, device.getMIC());
+            result = saveDev.executeUpdate();
             if (result == 0) {
                 conn.rollback();
+                return;
             }
-            saveRef.close();
+            saveDev.close();
+
+            PreparedStatement saveMR = conn.prepareStatement("INSERT INTO MR "
+                    + "(TYPE, NUMBER, MRH, MRL, ERROR) "
+                    + "VALUES (?,?,?,?,?)");
+            for (int i = 0; i < device.getMR().getNum(); i++) {
+                saveMR.setString(1, device.getType());
+                saveMR.setInt(2, device.getMR().getNumber(i));
+                saveMR.setFloat(3, device.getMR().getMRH(i));
+                saveMR.setFloat(4, device.getMR().getMRL(i));
+                saveMR.setFloat(5, device.getMR().getError(i));
+                result = saveMR.executeUpdate();
+                if (result == 0) {
+                    conn.rollback();
+                    return;
+                }
+            }
+            saveMR.close();
+            conn.commit();
             fin();
-
-
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-
     }
 
     public void load(String type) {
         connect();
-        ResultSet resultCounter;
+        ResultSet resultRef;
         ResultSet resultMR;
-
         try {
-            PreparedStatement loadRef = conn.prepareStatement("SELECT "
-                    + "TYPE, CHANNEL, UDIAMETER, PRESSURELEAK, IMPULSECOUNT, MINIMPULSECOUNT "
-                    + "FROM REFERENCE WHERE TYPE = ?",
-            ResultSet.TYPE_SCROLL_INSENSITIVE,
+            PreparedStatement loadDev = conn.prepareStatement("SELECT "
+                    + "TYPE, CHANNEL, UD, PL, IC, MIC "
+                    + "FROM REF WHERE TYPE = ?",
+                    ResultSet.TYPE_SCROLL_INSENSITIVE,
                     ResultSet.CONCUR_READ_ONLY);
-            loadRef.setString(1, type);
+            System.out.println(type);
+            loadDev.setString(1, type);
 
-            resultCounter = loadRef.executeQuery();
-            resultCounter.beforeFirst();
-            if (!resultCounter.next()) {
-                System.out.println("reference not found");
+            resultRef = loadDev.executeQuery();
+            resultRef.beforeFirst();
+            if (!resultRef.next()) {
+                System.out.printf("ref not found \n", type);
                 return;
             }
-            ref.setType(resultCounter.getString(1));
-            ref.setChannel(resultCounter.getInt(2));
-            ref.setUDiameter(resultCounter.getInt(3));
-            ref.setPressureLeak(resultCounter.getInt(4));
-            ref.setImpulseCount(resultCounter.getInt(5));
-            ref.setMinImpulseCount(resultCounter.getInt(6));
 
-             PreparedStatement loadMR = conn.prepareStatement("SELECT "
-                    + "TYPE, NUMBER, MEASURERANGELOW, MEASURERANGEHIGH, ERROR "
-                    + "FROM MEASURERANGE WHERE TYPE = ?",
+            device.setType(resultRef.getString(1));
+            device.setChannel(resultRef.getInt(2));
+            device.setUD(resultRef.getFloat(3));
+            device.setPL(resultRef.getFloat(4));
+            device.setIC(resultRef.getInt(5));
+            device.setMIC(resultRef.getInt(6));
+
+            PreparedStatement loadMR = conn.prepareStatement("SELECT "
+                    + "NUMBER, MRH, MRL, ERROR "
+                    + "FROM MR WHERE TYPE = ? ORDER BY NUMBER ASC",
                     ResultSet.TYPE_SCROLL_INSENSITIVE,
                     ResultSet.CONCUR_READ_ONLY);
             loadMR.setString(1, type);
@@ -116,13 +175,12 @@ public class ReferenceDB {
             while (resultMR.next()) {
                 i++;
             }
-            ref.getMR().setNum(i);
+            device.getMR().setNum(i);
             resultMR.beforeFirst();
-            ref.getMR().setType(type);
+            i = 0;
             while (resultMR.next()) {
-                ref.getMR().setMRH(resultMR.getInt(2), resultMR.getFloat(3));
-                ref.getMR().setMRL(resultMR.getInt(2), resultMR.getFloat(4));
-                ref.getMR().setError(resultMR.getInt(2), resultMR.getFloat(5));
+                device.getMR().setMR(i, resultMR.getInt(1), resultMR.getFloat(2), resultMR.getFloat(3), resultMR.getFloat(4));
+                i++;
             }
             fin();
         } catch (Exception e) {
@@ -132,62 +190,104 @@ public class ReferenceDB {
 
     }
 
-    public Vector getTable() {
+    public void delete(String type) {
         connect();
-        Statement stat;
-        ResultSet res = null;
-        Vector vector = new Vector();
+        int result;
         try {
-            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
-                    ResultSet.CONCUR_READ_ONLY);
-            String query = "SELECT "
-                    + "TYPE, CHANNEL, UDIAMETER, PRESSURELEAK, IMPULSECOUNT, MINIMPULSECOUNT "
-                    + "FROM REFERENCE";
-            res = stat.executeQuery(query);
-            fin();
-            res.beforeFirst();
-            while (res.next()) {
-                Vector row = new Vector();
-                row.add(res.getString(1));
-                row.add(res.getInt(2));
-                row.add(res.getInt(3));
-                row.add(res.getInt(4));
-                row.add(res.getInt(5));
-                row.add(res.getInt(6));
-                vector.add(row);
+            PreparedStatement delDev = conn.prepareStatement("DELETE FROM REF "
+                    + "WHERE TYPE = ?");
+
+            delDev.setString(1, device.getType());
+            result = delDev.executeUpdate();
+            if (result == 0) {
+                conn.rollback();
+                return;
             }
+            delDev.close();
+
+            PreparedStatement delMR = conn.prepareStatement("DELETE * FROM MR "
+                    + "WHERE TYPE = ?");
+            delMR.setString(1, device.getMR().getType());
+            result = delMR.executeUpdate();
+            if (result == 0) {
+                conn.rollback();
+                return;
+            }
+            delMR.close();
+            conn.commit();
+            fin();
 
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-        return vector;
 
     }
 
-    public Vector getList() {
-       connect();
-        Statement stat;
-        ResultSet res = null;
-        Vector vector = new Vector();
+    public void update() {
+        connect();
+        int result;
         try {
-            stat = conn.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,
-                    ResultSet.CONCUR_READ_ONLY);
-            String query = "SELECT "
-                    + "TYPE "
-                    + "FROM REFERENCE";
-            res = stat.executeQuery(query);
-            fin();
-            res.beforeFirst();
-            while (res.next()) {
-                vector.add(res.getString(1));
-                
-            }
+            PreparedStatement updateDev = conn.prepareStatement("UPDATE REF"
+                    + "SET CHANNEL=?, UD=?, PL=?, IC=?, MIC=? "
+                    + "WHERE TYPE=?");
 
+            updateDev.setInt(1, device.getChannel());
+            updateDev.setFloat(2, device.getUD());
+            updateDev.setFloat(3, device.getPL());
+            updateDev.setFloat(4, device.getIC());
+            updateDev.setString(5, device.getType());
+            result = updateDev.executeUpdate();
+            if (result == 0) {
+                conn.rollback();
+                return;
+            }
+            updateDev.close();
+
+            PreparedStatement updateMR = conn.prepareStatement("UPDATE MR "
+                    + "SET NUMBER=?, MRH=?, MRL=?, ERROR=? "
+                    + "WHERE TYPE=?");
+            for (int i = 1; i <= device.getMR().getNum(); i++) {
+                updateMR.setString(1, device.getMR().getType());
+                updateMR.setInt(2, device.getMR().getNumber(i));
+                updateMR.setFloat(3, device.getMR().getMRH(i));
+                updateMR.setFloat(4, device.getMR().getMRL(i));
+                updateMR.setFloat(5, device.getMR().getError(i));
+                result = updateMR.executeUpdate();
+                if (result == 0) {
+                    conn.rollback();
+                    return;
+                }
+            }
+            updateMR.close();
+            fin();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void connect() {
+        String db_name = ".//db//arch";
+        try {
+            jdbcDataSource dataSource = new jdbcDataSource();
+            dataSource.setDatabase("jdbc:hsqldb:" + db_name);
+            conn = dataSource.getConnection("sa", "");
+            conn.setAutoCommit(false);
+            System.out.println("Connect");
+        } catch (SQLException ex2) {
+            ex2.printStackTrace();
+
+        }
+    }
+
+    private void fin() {
+        try {
+            Statement st = conn.createStatement();
+            st.execute("SHUTDOWN");
+            conn.commit();
+            conn.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        return vector;
     }
 }

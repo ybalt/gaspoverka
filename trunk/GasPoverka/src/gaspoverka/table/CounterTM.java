@@ -1,11 +1,11 @@
 package gaspoverka.table;
 
-import gaspoverka.db.*;
 
-import javax.swing.table.*;
 import java.util.*;
+import gaspoverka.db.*;
+import javax.swing.table.*;
 
-public class CounterTableModel extends AbstractTableModel {
+public class CounterTM extends AbstractTableModel {
 
     private CountersDB db;
     public static final int Type_INDEX = 0;
@@ -16,7 +16,7 @@ public class CounterTableModel extends AbstractTableModel {
     protected String[] columnNames = {"Тип", "Канал", "Усл.диаметр", "Потеря давл.", "Коэф. передачи"};
     protected Vector dataVector;
 
-    public CounterTableModel() {
+    public CounterTM() {
         this.db = new CountersDB();
         set();
     }
@@ -26,9 +26,9 @@ public class CounterTableModel extends AbstractTableModel {
         return columnNames[column];
     }
 
-    private void set() {
-        this.dataVector = db.getTable();
-        fireTableChanged(null); // notify everyone that we have a new table.
+    public void set() {
+        dataVector = db.getTable();
+        fireTableChanged(null); 
     }
 
     @Override

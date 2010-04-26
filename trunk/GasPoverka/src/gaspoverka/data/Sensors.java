@@ -1,68 +1,45 @@
 package gaspoverka.data;
 
 import gaspoverka.db.*;
+import java.util.*;
 
 public class Sensors {
+
     private String Type;
     private int Channel;
-    private float MRL;
-    private float MRH;
-    private int Error;
     private String InfoOut;
-
+    private MeasureRange mr;
     private SensorsDB db;
 
-    public Sensors() 
-    {
-        db = new SensorsDB();
+    public Sensors() {
+        db = new SensorsDB(this);
+        mr = new MeasureRange();
     }
 
     public void save() {
         db.save();
     }
 
-    public void createStub() {
-        String type;
-
-        type = "ABB-264AS";
-        setType(type);
-        setChannel(4);
-        setMRH(Float.valueOf("100"));
-        setMRL(Float.valueOf("90"));
-        setError(Integer.valueOf("1"));
-        setInfoOut("4-20мА (HAPT)");
-        db.save();
-
-        type = "ABB-264AS";
-        setType(type);
-        setChannel(7);
-        setMRH(Float.valueOf("100"));
-        setMRL(Float.valueOf("90"));
-        setError(Integer.valueOf("1"));
-        setInfoOut("4-20мА (HAPT)");
-        db.save();
-
-        type = "ТСПУ P-100";
-        setType(type);
-        setChannel(5);
-        setMRH(Float.valueOf("50"));
-        setMRL(Float.valueOf("0"));
-        setError(Integer.valueOf("1"));
-        setInfoOut("4-20мА");
-        db.save();
-
-        type = "ТСПУ P-100";
-        setType(type);
-        setChannel(8);
-        setMRH(Float.valueOf("50"));
-        setMRL(Float.valueOf("0"));
-        setError(Integer.valueOf("1"));
-        setInfoOut("4-20мА");
-        db.save();
-    }
-
     public void load(String type) {
         db.load(type);
+    }
+
+    public void delete(String type) {
+
+    }
+    public String[] getList() {
+        Vector v = db.getList();
+        String[] str = new String[v.size()];
+        for (int i = 0; i < v.size(); i++) {
+            str[i] = String.valueOf(v.get(i));
+        }
+        return str;
+
+    }
+
+    public String getFirst() {
+        Vector v = db.getList();
+        return String.valueOf(v.get(0));
     }
 
     public int getChannel() {
@@ -73,28 +50,12 @@ public class Sensors {
         this.Channel = Channel;
     }
 
-    public int getError() {
-        return Error;
+    public String getInfoOut() {
+        return InfoOut;
     }
 
-    public void setError(int Error) {
-        this.Error = Error;
-    }
-
-    public float getMRH() {
-        return MRH;
-    }
-
-    public void setMRH(float MRH) {
-        this.MRH = MRH;
-    }
-
-    public float getMRL() {
-        return MRL;
-    }
-
-    public void setMRL(float MRL) {
-        this.MRL = MRL;
+    public void setInfoOut(String InfoOut) {
+        this.InfoOut = InfoOut;
     }
 
     public String getType() {
@@ -105,12 +66,7 @@ public class Sensors {
         this.Type = Type;
     }
 
-
-    public String getInfoOut() {
-        return InfoOut;
-    }
-
-    public void setInfoOut(String InfoOut) {
-        this.InfoOut = InfoOut;
+    public MeasureRange getMR() {
+        return mr;
     }
 }
